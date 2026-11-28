@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#08041f">
+<meta name="description" content="Loja oficial do servidor de Minecraft Aero MC: VIPs, kits e combos com pagamento via Pix.">
+<title>Aero MC — Loja</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: animado, gamer, noturno — loja de servidor de Minecraft
+   IDEA: um céu estrelado cheio de orbes de experiência, como na logo
+   PICTURE: a própria logo AERO MC flutuando no espaço
+   COLOUR+TYPE: espaço #08041f, azul-lavanda #6f7cff, roxo #9b6bff, vermelho do selo MC #d93636; Silkscreen (títulos) + Rubik (texto)
+   LAYOUT: nav → banner com IP → loja → meta do mês → top compradores → dúvidas → rodapé */
+:root{color-scheme:dark;--r:10px;--sp:clamp(48px,5.5vw,80px);--hd:32px;--bg:#08041f;--bg2:#121038;--card:#17154a;--line:#2b2873;--ink:#eceaff;--mute:#a5a2d8;--blue:#6f7cff;--violet:#9b6bff;--red:#d93636;--gold:#ffd166}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,.px{font-family:Silkscreen,Rubik,sans-serif;font-weight:700;line-height:1.1;text-wrap:balance;margin:0;letter-spacing:.01em}
+h2{font-size:clamp(26px,3.4vw,38px);text-shadow:0 4px 0 #000a}
+.btn,.cartbtn,.links a{font-family:Silkscreen,Rubik,sans-serif;font-weight:400;letter-spacing:.02em}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:var(--sp) max(5vw,16px);position:relative}
+.band+.band{padding-top:0}
+.hero+.band{padding-top:clamp(24px,3vw,40px)}
+.shead{margin-bottom:var(--hd)}
+.shead.c{text-align:center}.shead.c .lead{margin-inline:auto}
+.eyebrow{font-family:Silkscreen,sans-serif;font-size:13px;color:var(--blue);letter-spacing:.08em;margin-bottom:8px}
+.lead{color:var(--mute);margin:12px 0 0;max-width:600px;font-size:17px}
+.lead b{color:#fff}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:fixed;left:12px;top:-60px;z-index:100;background:var(--gold);color:#1a1200;padding:10px 14px;font-weight:700;border-radius:6px}
+.skip:focus{top:12px}
+.num,[data-left],.price,#total,#online,.mstats b,.rk .val{font-variant-numeric:tabular-nums}
+button{font:inherit;cursor:pointer;border:0;color:inherit}
+a,button,summary,input,textarea{touch-action:manipulation}
+body{-webkit-tap-highlight-color:#9b6bff33}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:6px;font-weight:700;background:var(--blue);box-shadow:0 4px 0 #3a43b8;transition:transform .1s}
+.btn.red{background:var(--red);box-shadow:0 4px 0 #8d1f1f}
+.btn.ghost{background:transparent;border:2px solid var(--line);box-shadow:none}
+.btn:hover{background-color:#8590ff}.btn.red:hover{background:#e84545}.btn.ghost:hover{background:#ffffff0f;border-color:#4b46a8}
+.cartbtn:hover{border-color:var(--violet)}
+/* estrelas */
+#sky{position:fixed;inset:0;z-index:-1;width:100%;height:100%;background:radial-gradient(ellipse at 50% 20%,#1a1158 0%,#08041f 60%)}
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:rgba(10,9,38,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-family:Silkscreen;font-size:22px;font-weight:700}
+.brand b{background:var(--red);font-size:13px;padding:2px 6px;border:2px solid #fff3;border-radius:3px}
+.links{display:flex;gap:4px;flex-wrap:wrap;flex:1}
+.links a{padding:10px 12px;border-radius:6px;color:var(--mute);font-weight:500}
+.links a:hover{color:var(--ink);background:var(--bg2)}
+.cartbtn{position:relative;background:var(--card);border:1px solid var(--line);min-height:44px;padding:0 14px;border-radius:6px;display:flex;align-items:center;gap:8px}
+.cartbtn i{font-style:normal;background:var(--red);border-radius:99px;font-size:12px;padding:1px 7px}
+/* hero */
+.hero{position:relative;padding:0 0 clamp(28px,6vh,64px);display:flex;flex-direction:column;align-items:center;text-align:center;overflow:hidden;isolation:isolate}
+.herobg{position:absolute;inset:0;z-index:-1}
+.herobg img{width:100%;height:100%;object-fit:cover;display:block;filter:blur(22px) brightness(.6) saturate(1.2);transform:scale(1.2)}
+.herologo{width:min(980px,100%);aspect-ratio:1376/768;margin:0 auto;-webkit-mask:radial-gradient(ellipse 60% 62% at 50% 48%,#000 55%,#0000 100%);mask:radial-gradient(ellipse 60% 62% at 50% 48%,#000 55%,#0000 100%);animation:drift 7s ease-in-out infinite alternate}
+.herologo img{width:100%;height:100%;object-fit:cover;display:block}
+.herobg::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 75% 60% at 50% 40%,#0000 40%,#08041fcc 85%,var(--bg) 100%),linear-gradient(180deg,var(--bg) 0,#0000 14%,#0000 52%,#08041fd9 76%,var(--bg) 100%)}
+@keyframes drift{to{transform:translateY(-10px)}}
+.herobox{position:relative;width:min(760px,calc(100% - 32px));margin:clamp(-90px,-7vw,-20px) auto 0}
+.hero p{color:#d6d2ff;margin:0 auto 18px;max-width:540px;font-size:17px;text-shadow:0 2px 12px #000}
+.hbar{display:flex;align-items:stretch;background:#120e3ad9;backdrop-filter:blur(12px);border:2px solid #3a3590;box-shadow:0 0 0 4px #08041f,0 18px 50px #000a,0 0 60px #6f7cff33}
+.hip{flex:1;display:flex;align-items:center;gap:14px;padding:10px 18px;text-align:left;min-width:0}
+.hip .dot{flex:none}
+.hip small{display:block;font-size:12px;color:var(--mute)}
+.hip small b{color:#4ade80}
+#ip{font-family:Silkscreen,sans-serif;font-size:clamp(16px,2.2vw,20px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.hbar button,.hbar a{flex:none;display:flex;align-items:center;justify-content:center;padding:0 20px;min-height:60px;font-family:Silkscreen,sans-serif;font-size:14px;border-left:2px solid #3a3590}
+#copyIp{background:#1e1a5a;color:#fff}#copyIp:hover{background:#2a2580}
+.hbar .hshop{background:var(--red);color:#fff;box-shadow:inset 0 -4px 0 #8d1f1f}.hbar .hshop:hover{background:#e84545}
+.hsub{display:flex;justify-content:center;gap:18px;margin-top:14px;font-size:14px;color:var(--mute);flex-wrap:wrap}
+.hsub a{color:#c9c4ff;text-decoration:underline;text-underline-offset:3px}
+.dot{width:10px;height:10px;border-radius:50%;background:#4ade80;box-shadow:0 0 10px #4ade80}
+@media(max-width:640px){.hbar{flex-wrap:wrap}.hip{flex-basis:100%;border-bottom:2px solid #3a3590}.hbar button,.hbar a{flex:1;border-left:0}.hbar a{border-left:2px solid #3a3590}.herologo{width:170%;max-width:none;margin:0 -35%}.herobox{margin-top:-40px}}
+/* loja */
+.shop{margin-top:40px}
+.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,220px));gap:16px}
+.cat{aspect-ratio:1;padding:7px;border-radius:18px;background:#120f33;border:1px solid var(--line);transition:transform .15s}
+.cat:hover{transform:translateY(-5px)}
+.cat[aria-pressed=true]{box-shadow:0 0 0 3px var(--gold),0 10px 30px #0008;transform:translateY(-5px)}
+.face{position:relative;height:100%;border-radius:13px;overflow:hidden;display:grid;place-items:center;
+ background:linear-gradient(#0000 calc(100% - 1px),#fff1 0) 0 0/22px 22px,linear-gradient(90deg,#0000 calc(100% - 1px),#fff1 0) 0 0/22px 22px,repeating-radial-gradient(circle at 25% 115%,var(--c1) 0 16px,var(--c2) 16px 30px,var(--c1) 30px 38px,var(--c3) 38px 52px)}
+.face::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 55%,#fff3,#0000 55%),linear-gradient(#0000 55%,#0006)}
+.face svg{width:46%;margin-top:26%;filter:drop-shadow(0 10px 0 #0005);position:relative;z-index:1;transition:transform .2s}
+.cat:hover .face svg{transform:scale(1.06) rotate(-3deg)}
+.ttl,.corner{position:absolute;z-index:2;font-family:Silkscreen,sans-serif;font-weight:700;color:#f4f2ff;line-height:1;
+ text-shadow:3px 0 #15123a,-3px 0 #15123a,0 3px #15123a,0 -3px #15123a,3px 3px #15123a,-3px 3px #15123a,3px -3px #15123a,-3px -3px #15123a,0 7px 0 #15123a}
+.ttl{top:12%;left:0;right:0;text-align:center;font-size:clamp(22px,2.4vw,30px)}
+.corner{bottom:10px;font-size:14px;text-shadow:2px 0 #15123a,-2px 0 #15123a,0 2px #15123a,0 -2px #15123a}
+.corner.l{left:12px}.corner.r{right:12px}
+.cathead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:20px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.cathead h3{font-size:22px}.cathead span{color:var(--mute);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(max(240px,calc((100% - 32px) / 3)),1fr));gap:16px}
+.prod{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:transform .15s}
+.prod:hover{transform:translateY(-4px);border-color:var(--violet)}
+.prod .art{aspect-ratio:16/10;display:grid;place-items:center;position:relative}
+.prod .art svg{width:34%;filter:drop-shadow(0 8px 14px #0008)}
+.tag{position:absolute;top:10px;left:10px;background:var(--red);font-size:12px;font-weight:700;padding:3px 8px;border-radius:4px}
+.prod .body{padding:16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.prod h3{font-size:18px}
+.prod p{margin:0;color:var(--mute);font-size:14px;flex:1}
+.price{display:flex;align-items:baseline;gap:8px;white-space:nowrap}
+.price b{font-size:20px}.price s{color:var(--mute);font-size:14px}
+.note{font-size:13px;color:var(--mute);margin-top:16px}
+ol{margin:0;padding-left:22px}ol li{padding:6px 0;color:var(--mute)}ol b{color:var(--ink)}
+footer.band{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding-block:28px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+/* meta */
+.mpanel{border-radius:var(--r);background:#1b1850;border:1px solid #34307f;padding:clamp(18px,3vw,28px)}
+.mstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.mstats div{border-radius:6px;background:#0d0b2a;border:1px solid #34307f;padding:12px 14px}
+.mstats small{display:block;color:var(--mute);font-size:13px}
+.mstats b{font-family:Silkscreen,sans-serif;font-size:clamp(18px,2.4vw,26px);white-space:nowrap}
+#mGot{color:var(--gold)}
+.xpwrap{margin-top:46px;position:relative}
+.xpmarks{position:absolute;left:0;right:0;top:-38px;height:30px}
+.xpmark{position:absolute;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;font-family:Silkscreen,sans-serif;font-size:12px;color:var(--mute)}
+.xpmark i{width:14px;height:14px;margin-top:4px;background:#34307f;box-shadow:inset -3px -3px 0 #0004}
+.xpmark.on{color:#4ade80}.xpmark.on i{background:#4ade80}
+.xpmark:last-child{transform:translateX(-100%);align-items:flex-end}
+.xp{position:relative;height:36px;background:#0d0b2a;border:3px solid #000;box-shadow:inset 0 0 0 2px #2b2873}
+.xpfill{height:100%;width:0;background:linear-gradient(#b38cff 0 30%,#8d5cf0 30% 70%,#6a3fd0 70%);transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.xp::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,#0000 0 calc(5% - 3px),#000 calc(5% - 3px) 5%)}
+.xplvl{position:absolute;left:50%;top:-30px;transform:translateX(-50%);font-family:Silkscreen,sans-serif;font-size:22px;color:#b8ff6a;text-shadow:2px 0 #000,-2px 0 #000,0 2px #000,0 -2px #000;z-index:1;display:none}
+.mrew{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:14px;margin-top:16px}
+.rw{border-radius:var(--r);background:#1b1850;border:1px solid #34307f;padding:18px;display:flex;flex-direction:column;gap:8px;position:relative}
+.rw.on{border-color:#4ade80;background:linear-gradient(180deg,#123a2a,#1b1850)}
+.rwpct{font-family:Silkscreen,sans-serif;font-size:26px;color:var(--ink);line-height:1}
+.rw.on .rwpct{color:#4ade80}
+.rw h3{font-size:14px;line-height:1.35}
+.rw p{margin:0;font-size:14px;color:var(--mute);flex:1}
+.rwst{align-self:flex-start;font-family:Silkscreen,sans-serif;font-size:11.5px;padding:4px 8px;border:1px solid #34307f;color:var(--mute)}
+.rw.on .rwst{border-color:#4ade80;color:#4ade80}
+.mcta{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:16px}
+.mcta p{margin:0;color:var(--mute);font-size:14px}
+@media(max-width:900px){.mstats{grid-template-columns:repeat(2,minmax(0,1fr))}.mrew{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.xpmark span{font-size:10px}}
+/* ranking */
+.center{text-align:center}
+h2 .hl{color:var(--violet)}
+.podium{display:flex;justify-content:center;align-items:flex-end;margin:56px auto 0;position:relative}
+.podium::before{content:"";position:absolute;left:50%;bottom:-30px;width:min(760px,100%);height:120px;transform:translateX(-50%);background:radial-gradient(ellipse,#9b6bff55,#0000 70%);z-index:-1}
+.spot{width:clamp(100px,24vw,180px);display:flex;flex-direction:column;align-items:center}
+.nametag{font-family:Silkscreen,sans-serif;font-size:12px;background:#000b;padding:4px 8px;margin-bottom:10px;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.player{width:44%;display:block;filter:drop-shadow(0 6px 0 #0006);animation:bob 3s ease-in-out infinite;margin-bottom:-2px}
+.empty .player{opacity:.55;animation:none}.empty .nametag{color:var(--mute)}
+.s2 .player{animation-delay:-1s}.s3 .player{animation-delay:-2s}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.block{width:100%;display:grid;place-items:center;background-size:48px 48px;image-rendering:pixelated;box-shadow:inset 0 12px 0 #8b45e8,inset 0 14px 0 #0004,inset -8px 0 0 #0003}
+.block b{font-family:Silkscreen,sans-serif;font-size:clamp(36px,6vw,64px);color:#f4eaff;text-shadow:4px 4px 0 #15123a;padding-top:12px}
+.s1 .block{height:clamp(150px,22vw,250px)}.s2 .block{height:clamp(110px,16vw,180px)}.s3 .block{height:clamp(80px,11vw,120px)}
+.ranks{display:flex;justify-content:center}
+.rk{width:clamp(100px,24vw,180px);background:var(--bg2);border:1px solid var(--line);border-radius:10px;margin:18px 4px 0;padding:12px 8px}
+.rk.first{border-color:var(--gold);box-shadow:0 0 24px #ffd16633}
+.rk .pos{font-family:Silkscreen,sans-serif;color:var(--violet);font-size:22px}
+.rk.first .pos{color:var(--gold)}
+.rk .nm{font-weight:700;overflow-wrap:anywhere;font-size:15px;margin:2px 0}
+.rk .val{font-family:Silkscreen,sans-serif;font-size:13px;color:var(--mute);white-space:nowrap}
+.rest{max-width:560px;margin:22px auto 0;text-align:left}
+.rest .row{border-top:1px solid var(--line);padding:10px 4px}
+.rest .row:first-child{border-top:0}
+.rest .n{font-family:Silkscreen,sans-serif;color:var(--mute);width:34px}
+.rest .row div{font-weight:500}.rest .v{font-family:Silkscreen,sans-serif;font-size:13px;color:var(--mute);white-space:nowrap}
+.reset{font-size:13px;color:var(--mute);margin-top:14px}
+/* faq */
+.faqgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+.fcol{display:flex;flex-direction:column;gap:12px}
+.fq{border-radius:var(--r);background:#1b1850;border:1px solid #34307f}
+.fq:hover{border-color:#4b46a8}
+.fq[open]{background:#211d5c;border-color:var(--violet)}
+.fq summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 18px;min-height:60px;cursor:pointer;font-family:Silkscreen,sans-serif;font-size:15px;line-height:1.35}
+.fq summary::-webkit-details-marker{display:none}
+.fq .pl{flex:none;width:28px;height:28px;display:grid;place-items:center;border:1px solid #4b46a8;color:#c9c4ff;font-family:Silkscreen,sans-serif;font-size:14px}
+.fq[open] .pl{background:var(--violet);border-color:var(--violet);color:#fff;font-size:0}.fq[open] .pl::after{content:"−";font-size:14px}
+.ans{padding:0 18px 18px;color:#cfccf2;border-top:1px dashed #34307f;padding-top:14px;margin:0 18px;padding-inline:0}
+.ans p{margin:0 0 10px}.ans p:last-child{margin:0}.ans b{color:#fff}
+.ans code{font-family:Silkscreen,sans-serif;background:var(--bg);border:1px solid var(--line);padding:2px 6px;color:var(--gold);font-size:13px}
+.ans ol{padding-left:20px;margin:0 0 10px}.ans ol li{padding:3px 0;color:#cfccf2}
+.call{border-left:4px solid var(--violet);background:#9b6bff1a;padding:10px 12px;margin-top:8px}
+.call.warn{border-color:var(--red);background:#d936361f}
+.call.ok{border-color:#4ade80;background:#4ade801a}
+.help{border-radius:var(--r);margin-top:16px;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);padding:20px 22px}
+.help h3{font-size:18px}.help p{margin:6px 0 0;color:var(--mute)}
+.coupon{display:flex;gap:8px}.coupon .btn{min-height:46px;padding:0 14px}
+.sline.disc{color:#4ade80}
+@media(max-width:760px){.faqgrid{grid-template-columns:minmax(0,1fr)}.fq summary{font-size:14px}}
+@media(max-width:600px){.nametag{font-size:10px}}
+/* produto: cards */
+.prod .art{border:0;width:100%;cursor:pointer;padding:0}
+.ttlbtn{background:none;padding:0;text-align:left;font:inherit;color:inherit}
+.ttlbtn:hover{color:var(--gold)}
+.offb{position:absolute;top:10px;right:10px;background:var(--gold);color:#2a1a00;font-family:Silkscreen,sans-serif;font-size:13px;padding:3px 7px}
+.ptimer{font-size:13px;color:#ffab6b}.ptimer b{font-family:Silkscreen,sans-serif;font-weight:400;white-space:nowrap}
+.pbtns{display:grid;grid-template-columns:auto 1fr;gap:8px}.pbtns .btn{padding:0 12px;font-size:14px}
+.promo{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px;padding:14px 18px;background:linear-gradient(90deg,#c9450f,#ff7a2f);color:#fff;box-shadow:0 4px 0 #7a2a08}
+.promo b{font-family:Silkscreen,sans-serif;font-size:18px;margin-right:10px}.promo span{opacity:.95}
+.promo .cd{font-size:14px}.promo .cd b{font-size:20px;margin:0 0 0 6px;white-space:nowrap}
+/* produto: página */
+.pmodal{position:fixed;inset:0;z-index:55;display:grid;place-items:center;padding:16px}
+.pmbox{overscroll-behavior:contain;position:relative;width:min(920px,100%);max-height:calc(100vh - 32px);overflow:auto;background:var(--bg2);border:1px solid var(--line);box-shadow:0 30px 80px #000a}
+.pmclose{position:absolute;top:12px;right:12px;z-index:2;background:var(--bg2)}
+.pmgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr)}
+.pmart{position:relative;display:grid;place-items:center;min-height:320px;background:linear-gradient(#0000 calc(100% - 1px),#fff1 0) 0 0/22px 22px,linear-gradient(90deg,#0000 calc(100% - 1px),#fff1 0) 0 0/22px 22px,repeating-radial-gradient(circle at 25% 115%,var(--c1) 0 16px,var(--c2) 16px 30px,var(--c1) 30px 38px,var(--c3) 38px 52px)}
+.pmart .offb{left:14px;right:auto;top:14px;font-size:15px}
+.pmart svg{width:46%;filter:drop-shadow(0 12px 0 #0005)}
+.pminfo{padding:28px 28px 24px;display:flex;flex-direction:column;gap:12px}
+.pmcat{font-family:Silkscreen,sans-serif;font-size:12px;color:var(--blue)}
+.pminfo h2{font-size:clamp(24px,3vw,32px);padding-right:44px}
+.pmdesc{margin:0;color:var(--mute)}
+.price.big b{font-size:28px;font-family:Silkscreen,sans-serif;color:var(--gold)}.price.big{flex-wrap:wrap}
+.save{font-size:13px;color:#4ade80;border:1px solid #4ade8066;padding:2px 8px}
+.box2{background:#ff7a2f1a;border:1px solid #ff7a2f66;padding:8px 12px}
+.pmh{font-size:15px;margin-top:4px}
+.incl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.incl li{padding-left:26px;position:relative}
+.incl li::before{content:"";position:absolute;left:0;top:5px;width:14px;height:14px;background:var(--violet);box-shadow:inset -3px -3px 0 #0004}
+.meta{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--mute)}.meta b{color:#fff}
+.buy{display:flex;gap:10px;margin-top:4px}.buy .btn{flex:1}
+.qty.big button{width:44px;height:46px;font-size:18px}.qty.big span{min-width:28px;text-align:center;font-family:Silkscreen,sans-serif}
+.cmp{grid-column:1/-1;padding:0 28px 28px}
+.cmp table{width:100%;border-collapse:collapse;margin-top:10px;font-size:15px}
+.cmp th,.cmp td{padding:10px;border-bottom:1px solid var(--line);text-align:center}
+.cmp td:first-child,.cmp th:first-child{text-align:left;color:var(--mute)}
+.cmp th{font-family:Silkscreen,sans-serif;font-size:14px}.cmp th small{display:block;font-family:Rubik,sans-serif;color:var(--mute);font-size:12px}
+.cmp .cur{background:#9b6bff22}
+.yes{color:#4ade80;font-weight:700}.no{color:#5a5690}
+@media(max-width:700px){.pmgrid{grid-template-columns:minmax(0,1fr)}.pmart{min-height:200px}.pminfo{padding:20px}.cmp{padding:0 20px 20px}.pmodal{padding:0}.pmbox{max-height:100vh;height:100%}}
+
+/* press states */
+.btn,.cartbtn,.links a,.hbar button,.hbar a,.hsub a,.cat,.prod .art,.ttlbtn,.qty button,.link,.fq summary,.pmclose,#copyPix,#copyResumo,#openTicket,#applyCupom,.brand{transition:transform .08s}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #3a43b8}
+.btn.red:active{box-shadow:0 1px 0 #8d1f1f;background:#b82b2b}
+.btn.ghost:active{transform:scale(.97);background:#ffffff14;box-shadow:none}
+.cartbtn:active,.links a:active,.brand:active{transform:scale(.95)}
+.links a:active{background:var(--card);color:#fff}
+.hbar button:active,.hbar a:active{transform:none;filter:brightness(.85)}
+#copyIp:active{background:#15123f}
+.hbar .hshop:active{box-shadow:inset 0 2px 0 #8d1f1f;background:#b82b2b}
+.hsub a:active{color:#fff}
+.cat:active{transform:translateY(-1px) scale(.97)}
+.prod .art:active{transform:scale(.985)}
+.ttlbtn:active{color:var(--gold);transform:translateY(1px)}
+.qty button:active{transform:scale(.9);background:var(--line)}
+.link:active{color:#fff}
+.fq summary:active{transform:scale(.995);background:#ffffff08}
+.fq summary:active .pl{background:var(--line)}
+.pmclose:active{transform:scale(.92)}
+@media(prefers-reduced-motion:reduce){.btn:active,.cartbtn:active,.links a:active,.brand:active,.cat:active,.prod .art:active,.ttlbtn:active,.qty button:active,.fq summary:active,.pmclose:active{transform:none}}
+/* dados do comprador */
+.dados{background:#0d0b2a;border:1px solid var(--line);border-radius:var(--r);padding:12px 14px 14px;margin:0;display:flex;flex-direction:column;gap:10px}
+.dados legend{font-family:Silkscreen,sans-serif;font-size:13px;color:var(--mute);padding:0 6px}
+.fld{display:flex;flex-direction:column;gap:4px}
+.fld label{font-size:14px;font-weight:500}
+.fld input{min-height:44px}
+.fld input[aria-invalid=true]{border-color:#ff5a5a;background:#ff5a5a10}
+.err{color:#ff8a8a;font-size:13px}.err:empty{display:none}
+.hint{margin:0;font-size:12.5px;color:var(--mute)}
+/* carrinho */
+.drawer{position:fixed;inset:0;z-index:50;display:none}
+.drawer.open{display:block}
+.shade{position:absolute;inset:0;background:#0009}
+.panel{position:absolute;right:0;top:0;bottom:0;width:min(440px,100%);background:linear-gradient(180deg,#16134a,#0f0c33);border-left:2px solid #3a3590;box-shadow:-30px 0 80px #000a;display:flex;flex-direction:column;animation:slidein .22s ease-out}
+@keyframes slidein{from{transform:translateX(40px);opacity:0}}
+.phead{display:flex;justify-content:space-between;align-items:center;padding:18px 20px 12px}
+.phead h3{font-size:22px!important;display:inline}.pcount{margin-left:10px;font-size:13px;color:var(--mute)}
+.pclose{min-height:40px;width:40px;padding:0}
+.steps2{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0 20px 14px;padding:0}
+.steps2 li{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--mute);padding:8px 10px;border-radius:8px;background:#ffffff08;border:1px solid var(--line)}
+.steps2 i{font-style:normal;font-family:Silkscreen,sans-serif;width:20px;height:20px;display:grid;place-items:center;border-radius:4px;background:var(--line);color:#fff;font-size:11px}
+.steps2 .on{color:#fff;border-color:var(--blue);background:#6f7cff1f}.steps2 .on i{background:var(--blue)}
+.steps2 .done{color:#c9f7d8;border-color:#4ade8066}.steps2 .done i{background:#2f9e5d}
+.view{padding:0 20px 20px}
+#cartView{display:flex;flex-direction:column;flex:1;min-height:0;padding:0}
+.cscroll{flex:1;overflow:auto;overscroll-behavior:contain;padding:0 20px 16px;display:flex;flex-direction:column;gap:14px}
+.items{display:flex;flex-direction:column;gap:10px}
+.it{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px;background:#0d0b2a;border:1px solid var(--line);border-radius:var(--r)}
+.thumb{width:56px;height:56px;border-radius:8px;display:grid;place-items:center;background:repeating-radial-gradient(circle at 25% 115%,var(--c1) 0 8px,var(--c2) 8px 15px,var(--c1) 15px 19px,var(--c3) 19px 26px);box-shadow:inset 0 0 0 2px #0003}
+.thumb svg{width:58%;filter:drop-shadow(0 3px 0 #0005)}
+.iinfo b{display:block;font-size:15px;line-height:1.25}.iinfo small{color:var(--mute);font-size:13px;display:block}
+.rm{background:none;padding:0;margin-top:2px;font-size:12.5px;color:#ff8a8a;text-decoration:underline;text-underline-offset:2px;min-height:24px}
+.rm:active{color:#fff}
+.iright{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.ltot{font-family:Silkscreen,sans-serif;font-size:14px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.qty{display:flex;align-items:center;gap:2px;background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:2px}
+.qty button{width:30px;height:30px;background:transparent;border-radius:6px;font-size:16px}
+.qty button:hover{background:var(--card)}
+.qty span{min-width:22px;text-align:center;font-family:Silkscreen,sans-serif;font-size:13px}
+.cempty{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:40px 12px;border:1px dashed var(--line);border-radius:var(--r)}
+.cempty svg{width:72px;margin-bottom:6px;filter:drop-shadow(0 8px 0 #0006)}
+.cempty b{font-family:Silkscreen,sans-serif;font-size:15px}.cempty p{margin:0 0 8px;color:var(--mute);font-size:14px}
+input{font:inherit;font-size:16px;width:100%;min-height:46px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+input::placeholder{color:#6d69a3}
+input:hover{border-color:#4b46a8}
+.sumbox{display:flex;flex-direction:column;gap:8px;padding:14px;background:#0d0b2a;border:1px solid var(--line);border-radius:var(--r)}
+.sline{display:flex;justify-content:space-between;font-size:14px;color:var(--mute)}
+.sline span:last-child{font-variant-numeric:tabular-nums}
+.cfoot{padding:14px 20px 18px;border-top:1px solid var(--line);background:#0c0a2b;display:flex;flex-direction:column;gap:10px}
+.total{display:flex;justify-content:space-between;align-items:baseline;font-weight:700}
+.total span:first-child{color:var(--mute);font-size:14px;font-weight:500}
+#total{font-family:Silkscreen,sans-serif;font-size:24px;color:var(--gold)}
+#checkout{min-height:52px;font-size:16px}
+.safe{margin:0;text-align:center;font-size:12px;color:var(--mute)}
+#payView{flex:1;overflow:auto;overscroll-behavior:contain}
+@media(prefers-reduced-motion:reduce){.panel{animation:none}}
+.view{display:flex;flex-direction:column;gap:14px;min-height:0}
+.link{background:none;color:var(--mute);min-height:44px;text-decoration:underline;text-underline-offset:3px;align-self:center;font-size:14px}
+/* pagamento */
+#payView{gap:16px}
+.pcard{background:#0d0b2a;border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:14px}
+.ptop{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.ptop small{display:block;font-size:12.5px;color:var(--mute);margin-bottom:2px}
+#payTotal{font-family:Silkscreen,sans-serif;font-size:30px;line-height:1;color:var(--gold);font-variant-numeric:tabular-nums;white-space:nowrap}
+.pcode{text-align:right}.pcode code{font-family:Silkscreen,sans-serif;font-size:13px;color:#fff;background:var(--bg2);border:1px solid var(--line);border-radius:6px;padding:4px 8px;white-space:nowrap}
+.qrwrap{display:flex;flex-direction:column;align-items:center;gap:8px}
+.qrwrap p{margin:0;font-size:12.5px;color:var(--mute)}
+.qr{background:#fff;padding:14px;border-radius:0;width:216px;height:216px;display:grid;place-items:center}
+.qr svg{width:188px;height:188px;display:block}
+.qr svg path{fill:#6d28d9}
+.qr p{color:#333;font-size:13px;text-align:center;margin:0}
+.pixrow{display:flex;border:1px solid var(--line2,#3a3590);border-radius:10px;overflow:hidden;background:var(--bg)}
+.pixrow input{border:0;border-radius:0;background:transparent;min-height:46px;font:13px ui-monospace,monospace;color:#c9c4ff;text-overflow:ellipsis;padding:0 12px}
+.pixcopy{flex:none;padding:0 18px;background:var(--blue);color:#fff;font-weight:700;font-size:14px;transition:transform .08s}
+.pixcopy:hover{background:#8590ff}.pixcopy:active{background:#5a66e6}
+.pixcopy.ok{background:#2f9e5d}
+.paynote{margin:0;font-size:12.5px;color:var(--mute);text-align:center}.paynote b{color:#fff}
+.tl{list-style:none;margin:0;padding:0 4px;display:flex;flex-direction:column;gap:0}
+.tl li{display:grid;grid-template-columns:28px 1fr;gap:12px;position:relative;padding-bottom:14px}
+.tl li:last-child{padding-bottom:0}
+.tl li:not(:last-child)::before{content:"";position:absolute;left:13px;top:28px;bottom:2px;width:2px;background:var(--line)}
+.tl i{font-style:normal;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--card);border:1px solid var(--line2,#3a3590);font-family:Silkscreen,sans-serif;font-size:12px}
+.tl b{display:block;font-size:14.5px}.tl span{font-size:13px;color:var(--mute)}
+.paybtns{display:flex;flex-direction:column;gap:8px}
+.pbtn{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:10px;font-weight:700;font-size:15px;border:1px solid var(--line2,#3a3590);background:transparent;color:#fff;transition:transform .08s}
+.pbtn:hover{background:#ffffff0d}.pbtn:active{transform:scale(.98)}
+.pbtn.main{background:#5865f2;border-color:#5865f2;box-shadow:0 4px 0 #3b45b8}.pbtn.main:hover{background:#6b77ff}.pbtn.main:active{transform:translateY(3px);box-shadow:0 1px 0 #3b45b8}
+.buyer{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;padding:12px 14px;border:1px dashed var(--line);border-radius:10px;font-size:13.5px}
+.buyer dt{color:var(--mute)}.buyer dd{margin:0;text-align:right;overflow-wrap:anywhere}
+.toast{position:fixed;top:16px;left:50%;transform:translateX(-50%) translateY(-120px);max-width:calc(100% - 32px);box-shadow:0 12px 30px #000a;background:var(--card);border:1px solid var(--violet);padding:12px 18px;border-radius:8px;transition:transform .25s;z-index:60}
+.toast:not(.show){opacity:0;visibility:hidden}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1;visibility:visible}
+@media(max-width:600px){.cats{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.ttl{font-size:15px;padding-inline:6px}.corner{font-size:11px;bottom:8px}.corner.l{left:8px}.corner.r{right:8px}nav .wrap{gap:8px 12px;padding-block:8px}.links{order:3;flex-basis:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.links a{flex:none;padding:8px 10px}}
+@media(prefers-reduced-motion:reduce){.herologo,.player{animation:none}.xpfill{transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#loja">Pular para a loja</a>
+<canvas id="sky" aria-hidden="true"></canvas>
+
+<nav><div class="wrap">
+  <a class="brand" href="#inicio" translate="no">AERO <b>MC</b></a>
+  <div class="links">
+    <a href="#inicio">Início</a><a href="#loja">Loja</a><a href="#meta">Meta</a><a href="#ranking">Ranking</a><a href="#faq">Dúvidas</a><a href="https://discord.com" target="_blank" rel="noopener">Discord</a>
+  </div>
+  <button class="cartbtn" id="openCart">Carrinho <i id="count">0</i><span class="sr"> itens</span></button>
+</div></nav>
+
+<main id="conteudo">
+<header class="hero" id="inicio">
+  <div class="herobg" aria-hidden="true"><img src="logo.jpg" alt="" width="1376" height="768"></div>
+  <h1 class="sr">Aero MC — loja oficial do servidor</h1>
+  <div class="herologo"><img src="logo.jpg" alt="Logo do servidor Aero MC" width="1376" height="768" fetchpriority="high"></div>
+  <div class="herobox">
+    <p>O servidor que te leva além das nuvens. Entre agora e apoie o Aero MC na loja oficial.</p>
+    <div class="hbar">
+      <div class="hip"><i class="dot"></i><div style="min-width:0"><small><b id="online">0</b> jogando agora · IP do servidor</small><span id="ip" translate="no">jogar.aeromc.com.br</span></div></div>
+      <button id="copyIp">Copiar IP</button>
+      <a class="hshop" href="#loja">Ver loja</a>
+    </div>
+    <div class="hsub"><span>Java e Bedrock</span><span>Pagamento via Pix</span><a href="https://discord.com" target="_blank" rel="noopener">Entrar no Discord</a></div>
+  </div>
+</header>
+
+<section class="band" id="loja"><div class="wrap">
+  <div class="shead">
+    <div class="eyebrow">LOJA</div>
+    <h2>Loja do servidor</h2>
+    <p class="lead">Escolha uma categoria, pague por Pix e envie o comprovante no Discord. A equipe entrega seus itens no jogo.</p>
+  </div>
+  <div class="cats" id="cats" role="group" aria-label="Categorias"></div>
+  <div class="shop" id="produtos">
+    <div>
+      <div class="promo" id="promoBar" hidden><div><b id="promoName"></b><span id="promoText"></span></div><div class="cd">Termina em <b data-left></b></div></div>
+      <div class="cathead"><h3 id="catTitle">VIPs</h3><span id="catCount"></span></div>
+      <div class="grid" id="grid"></div>
+      <p class="note">Produtos e preços acima são exemplos para montar o visual.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="meta"><div class="wrap">
+  <div class="shead">
+  <div class="eyebrow">META DO MÊS</div>
+  <h2>Juntos mantemos o Aero no ar</h2>
+  <p class="lead">Toda compra na loja soma na meta. Ela paga a <b style="color:#fff">máquina do servidor</b> e, a cada etapa batida, <b style="color:#fff">todo mundo ganha</b> uma recompensa.</p>
+  </div>
+  <div class="mpanel">
+    <div class="mstats">
+      <div><small>Arrecadado</small><b id="mGot"></b></div>
+      <div><small>Meta</small><b id="mGoal"></b></div>
+      <div><small>Falta</small><b id="mLeft"></b></div>
+      <div><small>Termina em</small><b id="mDays"></b></div>
+    </div>
+    <div class="xpwrap">
+      <div class="xpmarks" id="mMarks"></div>
+      <div class="xp" role="progressbar" aria-valuemin="0" aria-valuemax="100" id="mBar"><div class="xpfill" id="mFill"></div><span class="xplvl" id="mPct"></span></div>
+    </div>
+  </div>
+  <div class="mrew" id="mRew"></div>
+  <div class="mcta"><p>Valores acima são exemplos. Cada compra aprovada é somada à meta pela equipe.</p><a class="btn red" href="#loja">Contribuir com a meta</a></div>
+</div></section>
+
+<section class="band center" id="ranking"><div class="wrap">
+  <div class="shead c">
+  <div class="eyebrow">RANKING</div>
+  <h2>Top <span class="hl">compradores</span></h2>
+  <p class="lead" id="rankLead">Os 3 maiores apoiadores do Aero MC neste mês. Quem fica no pódio ganha tag exclusiva no servidor!</p>
+  </div>
+  <div class="podium" id="podium"></div>
+  <div class="ranks" id="ranks"></div>
+  <p class="reset">O ranking zera todo dia 1º.</p>
+</div></section>
+
+<section class="band" id="faq"><div class="wrap">
+  <div class="shead">
+  <div class="eyebrow">DÚVIDAS</div>
+  <h2>Perguntas frequentes</h2>
+  </div>
+  <div class="faqgrid"><div class="fcol" id="fcolA"></div><div class="fcol" id="fcolB"></div></div>
+  <div class="help">
+    <div><h3>Não achou sua resposta?</h3><p>Abra um ticket no Discord. A equipe responde em poucas horas.</p></div>
+    <a class="btn" href="https://discord.com" target="_blank" rel="noopener">Abrir ticket</a>
+  </div>
+</div></section>
+
+</main>
+
+<footer class="band"><div class="wrap">
+  <span>© 2026 Aero MC. Todos os direitos reservados.</span>
+  <span>Não somos afiliados à Mojang Studios ou à Microsoft.</span>
+</div></footer>
+
+<div class="drawer" id="drawer" aria-hidden="true">
+  <div class="shade" id="shade"></div>
+  <div class="panel" role="dialog" aria-label="Carrinho">
+    <header class="phead">
+      <div><h3 class="px" id="panelTitle">Carrinho</h3><span class="pcount" id="pcount"></span></div>
+      <button class="btn ghost pclose" id="closeCart" aria-label="Fechar carrinho">✕</button>
+    </header>
+    <ol class="steps2" aria-label="Etapas da compra"><li class="on" id="st1"><i>1</i>Carrinho e dados</li><li id="st2"><i>2</i>Pagamento Pix</li></ol>
+    <div class="view" id="cartView">
+    <div class="cscroll">
+    <div class="items" id="items"></div>
+    <fieldset class="dados" id="dados">
+      <legend>Seus dados</legend>
+      <div class="fld"><label for="nome">Nome completo</label><input id="nome" name="nome" placeholder="Ex.: João da Silva…" autocomplete="name" maxlength="80" aria-describedby="eNome"><small class="err" id="eNome"></small></div>
+      <div class="fld"><label for="nick">Nick no jogo</label><input id="nick" name="nick" placeholder="Ex.: Steve_Aero…" autocomplete="off" spellcheck="false" autocapitalize="off" maxlength="16" aria-describedby="eNick"><small class="err" id="eNick"></small></div>
+      <div class="fld"><label for="dc">Usuário do Discord</label><input id="dc" name="discord" placeholder="Ex.: steve.aero…" autocomplete="off" spellcheck="false" autocapitalize="off" maxlength="37" aria-describedby="eDc"><small class="err" id="eDc"></small></div>
+      <p class="hint">O nome deve ser o mesmo da conta que vai pagar o Pix, para a equipe localizar seu pagamento.</p>
+    </fieldset>
+    <div class="sumbox" id="sumbox">
+    <div class="coupon"><input id="cupom" name="cupom" placeholder="Cupom, ex.: AERO10…" aria-label="Cupom de desconto" autocomplete="off" spellcheck="false" autocapitalize="characters"><button class="btn ghost" id="applyCupom">Aplicar</button></div>
+    <div class="sline"><span>Subtotal</span><span id="subVal">R$ 0,00</span></div>
+    <div class="sline disc" id="disc" hidden><span>Desconto <b id="discCode"></b></span><span id="discVal"></span></div>
+    </div>
+    </div>
+    <div class="cfoot" id="cfoot">
+      <div class="total"><span>Total</span><span id="total">R$ 0,00</span></div>
+      <button class="btn red" id="checkout">Pagar com Pix</button>
+      <p class="safe">Pix direto para a equipe Aero MC · entrega em até 24h</p>
+    </div>
+    </div>
+    <div class="view" id="payView" hidden>
+      <div class="pcard">
+        <div class="ptop">
+          <div><small>Total a pagar</small><b id="payTotal"></b></div>
+          <div class="pcode"><small>Pedido</small><code id="payCode" translate="no"></code></div>
+        </div>
+        <div class="qrwrap"><div class="qr" id="qr" aria-label="QR Code Pix"></div><p>Escaneie no app do seu banco</p></div>
+        <div class="pixrow">
+          <input id="pixCode" name="pix" readonly spellcheck="false" aria-label="Pix copia e cola">
+          <button class="pixcopy" id="copyPix">Copiar</button>
+        </div>
+        <p class="paynote">Recebedor: <b id="payName"></b> · confira no banco antes de confirmar</p>
+      </div>
+
+      <ol class="tl">
+        <li><i>1</i><div><b>Pague o Pix</b><span>Use o QR Code ou o copia e cola.</span></div></li>
+        <li><i>2</i><div><b>Envie o comprovante</b><span>Abra um ticket no Discord com o resumo do pedido.</span></div></li>
+        <li><i>3</i><div><b>Receba no jogo</b><span>A equipe confere e entrega em até 24h.</span></div></li>
+      </ol>
+
+      <div class="paybtns">
+        <a class="pbtn main" id="openTicket" href="https://discord.com" target="_blank" rel="noopener">Abrir ticket no Discord</a>
+        <button class="pbtn" id="copyResumo">Copiar resumo</button>
+      </div>
+
+      <dl class="buyer" id="buyer"></dl>
+      <button class="link" id="backCart">Voltar à loja</button>
+    </div>
+  </div>
+</div>
+<div class="pmodal" id="pmodal" hidden>
+  <div class="shade" id="pmShade"></div>
+  <div class="pmbox" role="dialog" aria-modal="true" aria-labelledby="pmTitle">
+    <button class="btn ghost pmclose" id="pmClose" aria-label="Fechar">✕</button>
+    <div class="pmgrid" id="pmBody"></div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="qr.js"></script>
+<script src="config.js"></script>
+<script src="vendor/supabase.js"></script>
+<script>
+const AERO_MAIN=(DB,sb,FALHOU)=>{
+const $=s=>document.querySelector(s);
+const brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+// ícones pixel (grade 8x8)
+const pix=(rows,pal)=>`<svg aria-hidden="true" focusable="false" viewBox="0 0 ${rows[0].length} ${rows.length}" shape-rendering="crispEdges">${rows.map((r,y)=>[...r].map((c,x)=>c==='.'?'':`<rect x="${x}" y="${y}" width="1" height="1" fill="${pal[c]}"/>`).join('')).join('')}</svg>`;
+const ICON={
+  gem:c=>pix(['..aaaa..','.abbbba.','abbccbba','abccccba','.abccba.','..abba..','...aa...','........'],{a:c[0],b:c[1],c:c[2]}),
+  coin:()=>pix(['..aaaa..','.abbbba.','abbccbba','abcbbcba','abcbbcba','abbccbba','.abbbba.','..aaaa..'],{a:'#a8671d',b:'#ffd166',c:'#fff3b0'}),
+  chest:()=>pix(['........','aaaaaaaa','abbbbbba','abbccbba','aaaccaaa','abbbbbba','abbbbbba','aaaaaaaa'],{a:'#5a3412',b:'#a0642a',c:'#ffd166'}),
+  key:()=>pix(['..aaaa..','.abbbba.','.ab..ba.','.abbbba.','..aaaa..','...ab...','...abb..','...ab...','...abbb.','...aaa..'].map(r=>r.padEnd(8,'.')),{a:'#4a3a99',b:'#e6dcff'}),
+  sword:()=>pix(['......aa','.....aba','....aba.','.c.aba..','..cba...','..dc....','.d..c...','d.......'],{a:'#6ff0ff',b:'#e8ffff',c:'#7a4b1f',d:'#4a2c10'}),
+  unlock:()=>pix(['..aaaa..','.a....a.','.a......','bbbbbbbb','bccccccb','bccddccb','bccccccb','bbbbbbbb'],{a:'#c7c7d9',b:'#8d1f1f',c:'#d93636',d:'#ffd166'})
+};
+
+ICON.crown=()=>pix(['............','............','.a...aa...a.','.aa.abba.aa.','.abaabbaaba.','.abbbbbbbba.','.abcbbbbcba.','.abbbbbbbba.','.aaaaaaaaaa.','.adddddddda.','.aaaaaaaaaa.','............'],{a:'#7a4a00',b:'#ffd166',c:'#ff3d6e',d:'#e0a826'});
+// ================= CONFIGURAÇÃO DA LOJA =================
+// Promoção com contador. Produtos com promo:true só ficam com desconto até "fim".
+const PROMO={nome:'Black Aero',texto:'Até 30% OFF em combos e itens selecionados',fim:'2026-12-01T00:00:00-03:00'};
+// Cupons: tipo '%' ou 'R$' · validade (último dia, inclusive) · min = pedido mínimo · cats = só vale nessas categorias (null = tudo)
+const CUPONS={
+ AERO10:{tipo:'%',valor:10,validade:'2026-12-31',min:0,cats:null},
+ BLACK15:{tipo:'%',valor:15,validade:'2026-11-30',min:30,cats:null},
+ VIP5:{tipo:'R$',valor:5,validade:'2026-12-31',min:20,cats:['vips']}};
+const CATS=[
+ ['combos','Combos',['#ff7a2f','#c9450f','#ffab6b'],ICON.chest],
+ ['vips','VIPs',['#e2475b','#b3203a','#ff7083'],ICON.crown],
+ ['kits','Kits PvP',['#9b4dff','#6a22c9','#b981ff'],ICON.sword],
+ ['unban','Unban',['#5a6cff','#3340c9','#8d99ff'],ICON.unlock]];
+let P=[
+ {id:1,cat:'vips',n:'VIP Nuvem',d:'O primeiro passo para se destacar no Aero MC.',v:14.9,dur:'30 dias',inc:['Tag [NUVEM] azul no chat','Kit Nuvem toda semana','/fly no lobby','1 home extra (/sethome)'],ic:()=>ICON.gem(['#2b3a99','#6f7cff','#d7dcff']),bg:'#1d2470'},
+ {id:2,cat:'vips',n:'VIP Aurora',d:'O VIP mais escolhido: comandos que economizam tempo todo dia.',v:24.9,old:34.9,promo:true,tag:'Mais vendido',dur:'30 dias',inc:['Tudo do VIP Nuvem','Tag [AURORA] roxa no chat','/craft e /ec (baú do fim) em qualquer lugar','3 homes extras','Kit Aurora toda semana'],ic:()=>ICON.gem(['#4b2a99','#9b6bff','#e6d9ff']),bg:'#2c1a6e'},
+ {id:3,cat:'vips',n:'VIP Cosmos',d:'O topo do servidor: todos os benefícios e visual exclusivo.',v:49.9,dur:'30 dias',inc:['Tudo do VIP Aurora','Tag [COSMOS] rosa no chat','Partículas exclusivas','/nick com cores','Kit Cosmos todo dia','5 homes extras'],ic:()=>ICON.gem(['#7a1a3a','#ff5c8a','#ffd6e2']),bg:'#4a1640'},
+ {id:6,cat:'kits',n:'Kit Guerreiro',d:'Pronto para o PvP assim que entrar no mapa.',v:12.9,dur:'Uso único',inc:['Espada de diamante Afiação IV','Armadura de diamante Proteção III','16 maçãs douradas','64 flechas + arco Força III'],ic:ICON.sword,bg:'#103a4a'},
+ {id:7,cat:'kits',n:'Kit Construtor',d:'Tudo para levantar sua base rápido.',v:7.9,old:9.9,promo:true,dur:'Uso único',inc:['64 stacks de blocos variados','Picareta e machado Eficiência V','32 tochas e 16 baús'],ic:ICON.chest,bg:'#3a2410'},
+ {id:10,cat:'unban',n:'Unban',d:'Uma segunda chance para voltar ao servidor.',v:24.9,dur:'Uso único',inc:['Remove 1 banimento','Não vale para ban por hack ou chargeback','Limite de 1 por conta'],ic:ICON.unlock,bg:'#4a1414'},
+ {id:11,cat:'combos',n:'Combo Iniciante',d:'Comece forte: VIP e os dois kits num pacote só.',v:26.9,old:37.7,promo:true,tag:'Black Aero',dur:'VIP por 30 dias',inc:['VIP Nuvem (30 dias)','Kit Guerreiro','Kit Construtor'],ic:ICON.chest,bg:'#4a2410'},
+ {id:12,cat:'combos',n:'Combo Dominador',d:'Para quem quer dominar o PvP e construir rápido.',v:41.9,old:57.7,promo:true,tag:'Mais completo',dur:'VIP por 30 dias',inc:['VIP Aurora (30 dias)','Kit Guerreiro','Kit Construtor'],ic:ICON.chest,bg:'#4a2410'},
+ {id:13,cat:'combos',n:'Combo Cosmos Supremo',d:'O pacote completo com o VIP mais alto do servidor.',v:54.9,old:72.7,promo:true,dur:'VIP por 30 dias',inc:['VIP Cosmos (30 dias)','Kit Guerreiro','Kit Construtor'],ic:ICON.chest,bg:'#4a2410'}];
+const VIPCMP=[['Tag no chat','Azul','Roxa','Rosa'],['Kit','Semanal','Semanal','Diário'],['/fly no lobby',1,1,1],['/craft e /ec',0,1,1],['Homes extras','1','3','5'],['Partículas',0,0,1],['/nick com cores',0,0,1]];
+let cat='combos',cart=[],cupom='';
+// ---- dados vindos do banco ----
+const ONLINE=!!DB;let discOnline=0;
+if(DB){const c=DB.config;PROMO.nome=c.promo_nome;PROMO.texto=c.promo_texto;PROMO.fim=c.promo_fim;
+  const GEMS=[['#2b3a99','#6f7cff','#d7dcff'],['#4b2a99','#9b6bff','#e6d9ff'],['#7a1a3a','#ff5c8a','#ffd6e2'],['#1a5a3a','#4ade80','#d6ffe6']],VBG=['#1d2470','#2c1a6e','#4a1640','#123a2a'];
+  let vi=0,ki=0;
+  P=DB.produtos.map(p=>{let ic,bg;
+    if(p.cat==='vips'){const g=GEMS[vi%4];bg=VBG[vi%4];vi++;ic=()=>ICON.gem(g)}
+    else if(p.cat==='kits'){ic=ki++%2?ICON.chest:ICON.sword;bg='#103a4a'}
+    else if(p.cat==='unban'){ic=ICON.unlock;bg='#4a1414'}
+    else{ic=ICON.chest;bg='#4a2410'}
+    return{id:p.id,cat:p.cat,n:p.n,d:p.d||'',v:Number(p.v),old:p.old?Number(p.old):undefined,promo:!!p.promo,tag:p.tag||undefined,dur:p.dur||'',inc:p.inc||[],ic,bg}});
+  $('#ip').textContent=c.ip;
+  document.querySelectorAll('a[href="https://discord.com"]').forEach(a=>a.href=c.discord_url)}
+const CMP_OK=P.filter(x=>x.cat==='vips').map(x=>x.n).join()==='VIP Nuvem,VIP Aurora,VIP Cosmos';
+const catsAtivas=()=>CATS.filter(c=>P.some(p=>p.cat===c[0]));
+if(!catsAtivas().some(c=>c[0]===cat)&&catsAtivas().length)cat=catsAtivas()[0][0];
+try{cart=JSON.parse(localStorage.getItem('aeromc-cart'))||[]}catch(e){}
+cart=Array.isArray(cart)?cart.filter(c=>P.some(p=>p.id===c.id)):[];
+
+
+// ===== preços, promo e cupons =====
+const promoFim=new Date(PROMO.fim).getTime();
+const promoOn=()=>Date.now()<promoFim;
+const pr=p=>p.promo&&!promoOn()?(p.old||p.v):p.v;
+const oldOf=p=>p.old&&(!p.promo||promoOn())?p.old:0;
+const off=p=>{const o=oldOf(p);return o?Math.round((1-p.v/o)*100):0};
+const left=()=>{let t=Math.max(0,promoFim-Date.now())/1000;const d=Math.floor(t/86400),h=Math.floor(t%86400/3600),m=Math.floor(t%3600/60),sec=Math.floor(t%60);return (d?d+'d ':'')+String(h).padStart(2,'0')+'h '+String(m).padStart(2,'0')+'m '+String(sec).padStart(2,'0')+'s'};
+const subtotal=()=>cart.reduce((a,c)=>a+pr(P.find(x=>x.id===c.id))*c.q,0);
+const checkCupom=code=>{const c=CUPONS[code];if(!c)return 'Cupom não encontrado';
+ if(Date.now()>new Date(c.validade+'T23:59:59-03:00').getTime())return 'Este cupom expirou';
+ const sub=subtotal();if(sub<c.min)return 'Pedido mínimo de '+brl(c.min)+' para este cupom';
+ if(c.cats&&!cart.some(i=>c.cats.includes(P.find(x=>x.id===i.id).cat)))return 'Válido só para '+c.cats.map(k=>CATS.find(x=>x[0]===k)[1]).join(', ');
+ return ''};
+const discount=()=>{if(!cupom)return 0;if(ONLINE)return discOnline;const c=CUPONS[cupom];const base=cart.reduce((a,i)=>{const p=P.find(x=>x.id===i.id);return a+(!c.cats||c.cats.includes(p.cat)?pr(p)*i.q:0)},0);return Math.min(base,c.tipo==='%'?base*c.valor/100:c.valor)};
+// cabeça de jogador pixelada gerada a partir do nick
+const head=n=>{let h=0;for(const c of n)h=(h*31+c.charCodeAt(0))>>>0;const cs=['#6f7cff','#9b6bff','#d93636','#4ade80','#ffd166','#ff5c8a'];let r='';for(let y=0;y<8;y++)for(let x=0;x<8;x++){const s=y<2?'#3a2410':(y===4&&(x===2||x===5))?'#fff':(y===4&&(x===1||x===6))?cs[h%6]:'#d9a066';r+=`<rect x="${x}" y="${y}" width="1" height="1" fill="${s}"/>`}return 'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 8 8" shape-rendering="crispEdges">${r}</svg>`)};
+
+const renderCats=()=>{$('#cats').innerHTML=catsAtivas().map(([k,l,c,ic])=>`<button class="cat" aria-pressed="${k===cat}" data-c="${k}" aria-label="${l}"><div class="face" style="--c1:${c[0]};--c2:${c[1]};--c3:${c[2]}"><span class="ttl">${l}</span>${ic()}<span class="corner l">AERO</span><span class="corner r">MC</span></div></button>`).join('');
+ const cur=CATS.find(c=>c[0]===cat),n=P.filter(p=>p.cat===cat).length;$('#catTitle').textContent=cur[1];$('#catCount').textContent=n+(n>1?' produtos':' produto')};
+const renderGrid=()=>{$('#grid').innerHTML=P.filter(p=>p.cat===cat).map(p=>{const o=off(p);return `<article class="prod"><button class="art" data-open="${p.id}" aria-label="Ver detalhes de ${p.n}" style="background:radial-gradient(circle at 50% 40%,${p.bg},var(--card))">${p.tag?`<span class="tag">${p.tag}</span>`:''}${o?`<span class="offb">-${o}%</span>`:''}${p.ic()}</button><div class="body"><h3><button class="ttlbtn" data-open="${p.id}">${p.n}</button></h3><p>${p.d}</p>${p.promo&&promoOn()?`<span class="ptimer">Oferta termina em <b data-left></b></span>`:''}<div class="price"><b>${brl(pr(p))}</b>${o?`<s>${brl(oldOf(p))}</s>`:''}</div><div class="pbtns"><button class="btn ghost" data-open="${p.id}">Detalhes</button><button class="btn" data-add="${p.id}" aria-label="Adicionar ${p.n} ao carrinho">Adicionar</button></div></div></article>`}).join('');
+ $('#promoBar').hidden=!(cat==='combos'&&promoOn());tick()};
+
+
+const save=()=>{try{localStorage.setItem('aeromc-cart',JSON.stringify(cart))}catch(e){}};
+const renderCart=()=>{
+  const n=cart.reduce((a,c)=>a+c.q,0);$('#count').textContent=n;
+  $('#pcount').textContent=n?n+(n>1?' itens':' item'):'';
+  const empty=!cart.length;$('#dados').hidden=empty;$('#sumbox').hidden=empty;$('#cfoot').hidden=empty;
+  $('#items').innerHTML=empty?`<div class="cempty">${ICON.chest()}<b>Seu carrinho está vazio</b><p>Escolha um VIP, kit ou combo na loja.</p><button class="btn" id="goShop">Ver produtos</button></div>`:cart.map(c=>{const p=P.find(x=>x.id===c.id),k=CATS.find(x=>x[0]===p.cat);return `<div class="it"><div class="thumb" style="--c1:${k[2][0]};--c2:${k[2][1]};--c3:${k[2][2]}">${p.ic()}</div><div class="iinfo"><b>${p.n}</b><small>${brl(pr(p))} cada</small><button class="rm" data-rm="${p.id}">Remover</button></div><div class="iright"><span class="ltot">${brl(pr(p)*c.q)}</span><div class="qty"><button data-q="${p.id}" data-d="-1" aria-label="Diminuir ${p.n}">−</button><span aria-live="polite">${c.q}</span><button data-q="${p.id}" data-d="1" aria-label="Aumentar ${p.n}">+</button></div></div></div>`}).join('');
+  if(cupom&&!ONLINE){const err=checkCupom(cupom);if(err){toast('Cupom '+cupom+' removido: '+err.toLowerCase());cupom='';$('#cupom').value=''}}
+  if(cupom&&ONLINE)recheck();
+  updTot();save();
+};
+const updTot=()=>{const sub=subtotal(),d=discount();
+  $('#disc').hidden=!d;$('#discCode').textContent=cupom?'('+cupom+')':'';$('#discVal').textContent='− '+brl(d);
+  $('#subVal').textContent=brl(sub);$('#total').textContent=brl(sub-d)};
+const itensRPC=()=>cart.map(c=>({id:c.id,qtd:c.q}));
+let rq;const recheck=()=>{clearTimeout(rq);rq=setTimeout(async()=>{
+  if(!cupom)return;if(!cart.length){cupom='';discOnline=0;$('#cupom').value='';return updTot()}
+  const {data,error}=await sb.rpc('checar_cupom',{p_cupom:cupom,p_itens:itensRPC()});if(error)return;
+  if(!data.ok){toast('Cupom '+cupom+' removido: '+String(data.erro).toLowerCase());cupom='';$('#cupom').value='';discOnline=0}else discOnline=Number(data.desconto);
+  updTot()},250)};
+let tt;const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2200)};
+let lastFocus=null;
+const drawer=o=>{const d=$('#drawer');if(o===d.classList.contains('open'))return;d.classList.toggle('open',o);d.setAttribute('aria-hidden',!o);if(o){lastFocus=document.activeElement;document.body.style.overflow='hidden';$('#closeCart').focus()}else{document.body.style.overflow='';lastFocus&&lastFocus.focus&&lastFocus.focus()}};
+
+$('#cats').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;cat=b.dataset.c;renderCats();renderGrid()});
+const addCart=(id,q=1)=>{const c=cart.find(x=>x.id===id);c?c.q+=q:cart.push({id,q});renderCart();toast((q>1?q+'x ':'')+P.find(p=>p.id===id).n+' adicionado ao carrinho')};
+$('#grid').addEventListener('click',e=>{const o=e.target.closest('[data-open]');if(o)return openProd(+o.dataset.open);const b=e.target.closest('[data-add]');if(b)addCart(+b.dataset.add)});
+$('#items').addEventListener('click',e=>{if(e.target.id==='goShop'){drawer(false);return location.hash='#loja'}const r=e.target.closest('[data-rm]');if(r){cart=cart.filter(x=>x.id!==+r.dataset.rm);renderCart();return toast('Item removido')}const b=e.target.closest('[data-q]');if(!b)return;const c=cart.find(x=>x.id===+b.dataset.q);c.q+=+b.dataset.d;if(c.q<1)cart=cart.filter(x=>x!==c);renderCart()});
+$('#applyCupom').onclick=async()=>{const c=$('#cupom').value.trim().toUpperCase();if(!c)return toast('Digite um cupom');if(!cart.length)return toast('Adicione um produto antes do cupom');
+  if(ONLINE){const b=$('#applyCupom');b.disabled=true;const {data,error}=await sb.rpc('checar_cupom',{p_cupom:c,p_itens:itensRPC()});b.disabled=false;
+    if(error)return toast('Não foi possível validar o cupom agora');
+    if(!data.ok){cupom='';discOnline=0;toast(data.erro)}else{cupom=c;discOnline=Number(data.desconto);toast('Cupom '+c+' aplicado!')}return updTot()}
+  const err=checkCupom(c);if(err){cupom='';toast(err)}else{cupom=c;toast('Cupom '+c+' aplicado!')}renderCart()};
+$('#cupom').addEventListener('keydown',e=>{if(e.key==='Enter')$('#applyCupom').click()});
+$('#openCart').onclick=()=>{showView(false);drawer(true)};$('#closeCart').onclick=()=>drawer(false);$('#shade').onclick=()=>drawer(false);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){drawer(false);closeProd()}});
+
+// ===== página do produto =====
+let mq=1,mid=0,pmLast=null;
+const openProd=id=>{const p=P.find(x=>x.id===id);if(!p)return;mid=id;mq=1;const o=off(p);const c=CATS.find(x=>x[0]===p.cat);
+ $('#pmBody').innerHTML=`<div class="pmart" style="--c1:${c[2][0]};--c2:${c[2][1]};--c3:${c[2][2]}">${p.ic()}${o?`<span class="offb">-${o}%</span>`:''}</div>
+ <div class="pminfo"><span class="pmcat">${c[1]}</span><h2 id="pmTitle">${p.n}</h2><p class="pmdesc">${p.d}</p>
+ <div class="price big"><b>${brl(pr(p))}</b>${o?`<s>${brl(oldOf(p))}</s><span class="save">Economize ${brl(oldOf(p)-pr(p))}</span>`:''}</div>
+ ${p.promo&&promoOn()?`<div class="ptimer box2">${PROMO.nome}: termina em <b data-left></b></div>`:''}
+ <h3 class="pmh">O que você recebe</h3><ul class="incl">${p.inc.map(t=>`<li>${t}</li>`).join('')}</ul>
+ <div class="meta"><span>Duração: <b>${p.dur}</b></span><span>Entrega: <b>manual, até 24h</b></span></div>
+ <div class="buy"><div class="qty big"><button id="mMinus" aria-label="Menos">−</button><span id="mQty">1</span><button id="mPlus" aria-label="Mais">+</button></div><button class="btn red" id="mAdd">Adicionar ao carrinho</button></div></div>
+ ${p.cat==='vips'&&CMP_OK?`<div class="cmp"><h3 class="pmh">Compare os VIPs</h3><div class="scroll"><table><thead><tr><th></th>${P.filter(x=>x.cat==='vips').map(v=>`<th class="${v.id===p.id?'cur':''}">${v.n.replace('VIP ','')}<small>${brl(pr(v))}</small></th>`).join('')}</tr></thead><tbody>${VIPCMP.map(r=>`<tr><td>${r[0]}</td>${r.slice(1).map((v,i)=>`<td class="${P.filter(x=>x.cat==='vips')[i].id===p.id?'cur':''}">${v===1?'<span class="yes">✓</span>':v===0?'<span class="no">—</span>':v}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div>`:''}`;
+ pmLast=document.activeElement;$('#pmodal').hidden=false;document.body.style.overflow='hidden';tick();$('#pmClose').focus();
+ try{history.replaceState(null,'','#p'+id)}catch(e){}};
+const closeProd=()=>{if($('#pmodal').hidden)return;$('#pmodal').hidden=true;document.body.style.overflow='';pmLast&&pmLast.focus&&pmLast.focus();try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}};
+$('#pmClose').onclick=closeProd;$('#pmShade').onclick=closeProd;
+$('#pmBody').addEventListener('click',e=>{if(e.target.id==='mMinus')mq=Math.max(1,mq-1);if(e.target.id==='mPlus')mq=Math.min(20,mq+1);$('#mQty')&&($('#mQty').textContent=mq);if(e.target.id==='mAdd'){addCart(mid,mq);closeProd()}});
+const fromHash=()=>{const m=location.hash.match(/^#p(\d+)$/);if(m)openProd(+m[1])};
+addEventListener('hashchange',fromHash);
+// contador da promoção
+const tick=()=>{const t=left();document.querySelectorAll('[data-left]').forEach(e=>e.textContent=t)};
+setInterval(()=>{if(!promoOn()&&!$('#promoBar').hidden){renderGrid();renderCart()}tick()},1000);
+$('#promoName').textContent=PROMO.nome;$('#promoText').textContent=PROMO.texto;
+// ===== PIX (configure aqui) =====
+const PIX={chave:'26244459865',nome:'Tabata Regina Ondei',cidade:'SAO PAULO',discord:'https://discord.com'};
+if(DB){PIX.chave=DB.config.pix_chave;PIX.nome=DB.config.pix_nome;PIX.cidade=DB.config.pix_cidade;PIX.discord=DB.config.discord_url}
+const clean=(t,n)=>t.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^A-Za-z0-9 ]/g,'').toUpperCase().slice(0,n);
+const f=(id,v)=>id+String(v.length).padStart(2,'0')+v;
+const crc16=str=>{let c=0xFFFF;for(let i=0;i<str.length;i++){c^=str.charCodeAt(i)<<8;for(let j=0;j<8;j++)c=c&0x8000?((c<<1)^0x1021)&0xFFFF:(c<<1)&0xFFFF}return c.toString(16).toUpperCase().padStart(4,'0')};
+const brcode=(valor,txid)=>{const p=f('00','01')+f('26',f('00','br.gov.bcb.pix')+f('01',PIX.chave))+f('52','0000')+f('53','986')+f('54',valor.toFixed(2))+f('58','BR')+f('59',clean(PIX.nome,25))+f('60',clean(PIX.cidade,15))+f('62',f('05',txid))+'6304';return p+crc16(p)};
+const sumCart=()=>subtotal()-discount();
+let pedido=null;
+const showView=pay=>{$('#cartView').hidden=pay;$('#payView').hidden=!pay;$('#panelTitle').textContent=pay?'Pagamento':'Carrinho';$('#st1').className=pay?'done':'on';$('#st2').className=pay?'on':''};
+$('#checkout').onclick=async()=>{
+  if(!cart.length)return toast('Adicione um produto primeiro');
+  const nome=$('#nome').value.trim().replace(/\s+/g,' '),nick=$('#nick').value.trim(),dc=$('#dc').value.trim().replace(/^@/,'').toLowerCase();
+  const errs=[
+   ['nome','eNome',/^[A-Za-zÀ-ÿ'’.-]{2,}( [A-Za-zÀ-ÿ'’.-]+)+$/.test(nome)?'':'Digite nome e sobrenome.'],
+   ['nick','eNick',/^[A-Za-z0-9_]{3,16}$/.test(nick)?'':'Use de 3 a 16 letras, números ou _.'],
+   ['dc','eDc',/^(?!.*\.\.)[a-z0-9_.]{2,32}$/.test(dc)?'':'Use seu usuário do Discord (ex.: steve.aero), sem espaços.']];
+  errs.forEach(([f,e,m])=>{$('#'+e).textContent=m;$('#'+f).setAttribute('aria-invalid',m?'true':'false')});
+  const bad=errs.find(x=>x[2]);if(bad){$('#'+bad[0]).focus();return toast('Confira seus dados')}
+  try{localStorage.setItem('aeromc-dados',JSON.stringify({nome,nick,dc}))}catch(e){}
+  if(FALHOU)return toast('A loja está fora do ar agora. Recarregue a página em instantes.');
+  let total,code;const itens=cart.map(c=>{const p=P.find(x=>x.id===c.id);return c.q+'x '+p.n}),cup=cupom;
+  if(ONLINE){const b=$('#checkout');b.disabled=true;b.textContent='Gerando Pix…';
+    const {data,error}=await sb.rpc('criar_pedido',{p_nome:nome,p_nick:nick,p_discord:dc,p_itens:itensRPC(),p_cupom:cupom||null});
+    b.disabled=false;b.textContent='Pagar com Pix';
+    if(error)return toast(error.message||'Não foi possível criar o pedido. Tente de novo.');
+    total=Number(data.total);code=data.codigo}
+  else{total=Math.round(sumCart()*100)/100;code='AERO'+Array.from({length:6},()=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[Math.floor(Math.random()*32)]).join('')}
+  pedido={code,nome,nick,dc,total,itens,cupom:cup};
+  cart=[];cupom='';discOnline=0;$('#cupom').value='';renderCart();
+  const pix=brcode(total,code);
+  $('#payTotal').textContent=brl(total);$('#payCode').textContent=code;$('#pixCode').value=pix;$('#payName').textContent=PIX.nome;$('#openTicket').href=PIX.discord;
+  $('#buyer').innerHTML=`<dt>Nome</dt><dd></dd><dt>Nick</dt><dd translate="no"></dd><dt>Discord</dt><dd translate="no"></dd>`;[nome,nick,'@'+dc].forEach((v,i)=>$('#buyer').querySelectorAll('dd')[i].textContent=v);
+  const q=$('#qr');q.innerHTML='';
+  if(window.qrcode){const g=qrcode(0,'M');g.addData(pix);g.make();q.innerHTML=g.createSvgTag({cellSize:4,margin:0,scalable:true});$('#payView').scrollTop=0}else{q.innerHTML='<p>QR Code indisponível. Use o Pix copia e cola abaixo.</p>'}
+  showView(true);
+};
+const copy=async(t,msg)=>{try{await navigator.clipboard.writeText(t);toast(msg)}catch(e){toast('Selecione e copie manualmente')}};
+$('#copyPix').onclick=async()=>{try{await navigator.clipboard.writeText($('#pixCode').value)}catch(e){$('#pixCode').select();return toast('Selecione e copie manualmente')}const b=$('#copyPix');b.textContent='Copiado';b.classList.add('ok');setTimeout(()=>{b.textContent='Copiar';b.classList.remove('ok')},2000)};
+$('#pixCode').onclick=e=>e.target.select();
+$('#copyResumo').onclick=()=>pedido&&copy(`Pedido ${pedido.code}\nNome: ${pedido.nome}\nNick: ${pedido.nick}\nDiscord: @${pedido.dc}\nItens: ${pedido.itens.join(', ')}${pedido.cupom?'\nCupom: '+pedido.cupom:''}\nTotal: ${brl(pedido.total)}\n(comprovante em anexo)`,'Resumo copiado! Cole no ticket');
+$('#backCart').onclick=()=>{showView(false);drawer(false)};
+$('#copyIp').onclick=async()=>{try{await navigator.clipboard.writeText($('#ip').textContent);toast('IP copiado! Cole no Minecraft')}catch(e){toast('IP: '+$('#ip').textContent)}};
+
+// jogadores online (exemplo animado)
+let on=0;const target=DB?Number(DB.config.online)||0:0; // jogadores online (vem do painel)
+const step=()=>{on=Math.min(target,on+Math.ceil((target-on)/8));$('#online').textContent=on;if(on<target)requestAnimationFrame(step)};step();
+
+// céu com estrelas e orbes de XP
+const cv=$('#sky'),cx=cv.getContext('2d');let W,H,stars=[],orbs=[];
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const size=()=>{W=cv.width=innerWidth;H=cv.height=innerHeight;stars=Array.from({length:Math.round(W*H/5000)},()=>({x:Math.random()*W,y:Math.random()*H,s:Math.random()<.9?1:2,t:Math.random()*6}));orbs=Array.from({length:10},()=>({x:Math.random()*W,y:Math.random()*H,r:6+Math.random()*10,v:.15+Math.random()*.3,c:Math.random()<.5?'#6f7cff':'#9b6bff'}))};
+const draw=t=>{cx.clearRect(0,0,W,H);for(const s of stars){cx.globalAlpha=.4+.6*Math.abs(Math.sin(t/1200+s.t));cx.fillStyle='#cfd2ff';cx.fillRect(s.x|0,s.y|0,s.s,s.s)}cx.globalAlpha=.55;for(const o of orbs){if(!still)o.y-=o.v;if(o.y<-30)o.y=H+30;const r=o.r|0;cx.shadowColor=o.c;cx.shadowBlur=18;cx.fillStyle=o.c;cx.fillRect(o.x-r,o.y-r,r*2,r*2);cx.shadowBlur=0;cx.fillStyle='#fff';cx.fillRect(o.x-r/2,o.y-r/2,r/2.5,r/2.5)}cx.globalAlpha=1;if(!still)requestAnimationFrame(draw)};
+addEventListener('resize',size);size();requestAnimationFrame(draw);
+
+
+
+// ===== meta do mês (configure aqui) =====
+const META={valor:150,arrecadado:0,marcos:[
+ [25,'Kit Construtor para todos','Todo jogador online recebe um Kit Construtor grátis.'],
+ [50,'Drop no spawn','Chuva de itens raros no spawn durante 10 minutos.'],
+ [100,'Evento + sorteio','Evento especial e sorteio de um VIP Cosmos entre os jogadores.']]};
+if(DB){META.valor=Number(DB.meta.valor);META.arrecadado=Number(DB.meta.arrecadado);META.marcos=DB.meta.marcos||[]}
+$('#mRew').style.setProperty('--n',Math.min(4,META.marcos.length)||1);
+{const pct=Math.min(100,META.arrecadado/META.valor*100),falta=Math.max(0,META.valor-META.arrecadado);
+ const now=new Date(),fim=new Date(now.getFullYear(),now.getMonth()+1,1),dias=Math.ceil((fim-now)/864e5);
+ $('#mGot').textContent=brl(META.arrecadado);$('#mGoal').textContent=brl(META.valor);$('#mLeft').textContent=falta?brl(falta):'Batida!';$('#mDays').textContent=dias+(dias>1?' dias':' dia');
+ $('#mPct').textContent=Math.floor(pct)+'%';$('#mBar').setAttribute('aria-valuenow',Math.floor(pct));$('#mBar').setAttribute('aria-label','Meta '+Math.floor(pct)+'% concluída');
+ $('#mMarks').innerHTML=META.marcos.map(([m])=>`<div class="xpmark${pct>=m?' on':''}" style="left:${m}%"><span>${m}%</span><i></i></div>`).join('');
+ const nx=META.marcos.find(([m])=>pct<m);
+ $('#mRew').innerHTML=META.marcos.map(([m,t,d])=>{const on=pct>=m,isN=nx&&nx[0]===m;return `<article class="rw${on?' on':''}"><span class="rwpct">${m}%</span><h3>${t}</h3><p>${d}</p><span class="rwst">${on?'Liberado':'Faltam '+brl(META.valor*m/100-META.arrecadado)}</span></article>`}).join('');
+ const fill=$('#mFill');const go=()=>{fill.style.width=pct+'%'};
+ if('IntersectionObserver' in window){const mo=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){go();mo.disconnect()}});mo.observe(fill)}else go();
+ $('.xplvl').style.display='block';$('.xplvl').style.left=Math.min(94,Math.max(6,pct))+'%';}
+
+// ===== ranking =====
+const tex=(pal,tiles)=>{const c=document.createElement('canvas');c.width=c.height=16;const g=c.getContext('2d');for(let y=0;y<16;y++)for(let x=0;x<16;x++){g.fillStyle=pal[Math.floor(Math.random()**1.6*pal.length)];g.fillRect(x,y,1,1)}if(tiles){g.fillStyle='#0003';g.fillRect(0,7,16,1);g.fillRect(0,15,16,1);g.fillRect(7,0,1,8);g.fillRect(15,8,1,8);g.fillStyle='#fff2';g.fillRect(0,0,16,1);g.fillRect(0,8,16,1)}return c.toDataURL()};
+const TEX={
+ 1:tex(['#8e62e0','#7a4fd1','#a77bf0','#6a3fc0','#c4a0ff']),
+ 2:tex(['#0b0716','#140b2b','#1f0f45','#2d1563','#5b2bb0']),
+ 3:tex(['#a77fae','#9a6fa2','#b48fbb','#8a6092'],true)};
+const player=c=>{const r=(x,y,w,h,f)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}"/>`;return `<svg class="player" viewBox="0 0 16 32" shape-rendering="crispEdges" aria-hidden="true">${r(4,0,8,8,c.skin)+r(4,0,8,2,c.hair)+r(4,2,1,2,c.hair)+r(11,2,1,2,c.hair)+r(5,4,1,1,'#fff')+r(6,4,1,1,c.eye)+r(9,4,1,1,c.eye)+r(10,4,1,1,'#fff')+r(7,6,2,1,'#0003')+r(4,8,8,12,c.shirt)+r(4,8,8,1,'#0002')+r(0,8,4,4,c.shirt)+r(12,8,4,4,c.shirt)+r(0,12,4,8,c.skin)+r(12,12,4,8,c.skin)+r(3,8,1,12,'#0002')+r(12,8,1,12,'#0002')+r(4,20,8,10,c.pants)+r(8,22,0.6,8,'#0003')+r(4,30,8,2,c.shoe)}</svg>`};
+// Top compradores do mês: preencha n (nick) e v (valor). Vazio = vaga livre.
+const VAZIO={hair:'#3a3670',skin:'#4b4690',eye:'#2b2873',shirt:'#3a3670',pants:'#2b2873',shoe:'#1e1b55'};
+const TOP=[
+ {n:'',v:0,c:{hair:'#2b1a10',skin:'#c68a5e',eye:'#3a43b8',shirt:'#6f7cff',pants:'#2e2a73',shoe:'#1a1a2e'}},
+ {n:'',v:0,c:{hair:'#e0782a',skin:'#f2c7a0',eye:'#2f8f4e',shirt:'#9b6bff',pants:'#4a2c10',shoe:'#3a3a3a'}},
+ {n:'',v:0,c:{hair:'#111',skin:'#8d5a3b',eye:'#4a2c10',shirt:'#d93636',pants:'#22224a',shoe:'#111'}}];
+if(DB)(DB.ranking||[]).forEach((r,k)=>{if(TOP[k]){TOP[k].n=r.n;TOP[k].v=Number(r.v)}});
+const ord=[1,0,2];
+$('#podium').innerHTML=ord.map(i=>{const t=TOP[i],k=i+1;return `<div class="spot s${k}${t.n?'':' empty'}"><span class="nametag">${t.n?esc(t.n):'Vaga livre'}</span>${player(t.n?t.c:VAZIO)}<div class="block" style="background-image:url(${TEX[k]})"><b>${k}</b></div></div>`}).join('');
+$('#ranks').innerHTML=ord.map(i=>{const t=TOP[i];return `<div class="rk${i===0?' first':''}"><div class="pos">${i+1}º</div><div class="nm">${t.n?esc(t.n):'Ninguém ainda'}</div><div class="val">${brl(t.v)}</div></div>`}).join('');
+if(!TOP.some(t=>t.n))$('#rankLead').textContent='O pódio deste mês ainda está vazio. Faça a primeira compra e garanta seu lugar com tag exclusiva no servidor!';
+
+// ===== FAQ =====
+const FAQ=[
+ ['Em quanto tempo recebo minha compra?',`<p>A entrega é feita <b>manualmente pela equipe</b> depois que o comprovante é conferido. Na maioria das vezes, em <b>até 2 horas</b> — no máximo <b>24 horas</b>.</p><div class="call ok">Quanto antes você mandar o <b>comprovante + código do pedido</b> no ticket, mais rápido recebe.</div>`],
+ ['Preciso estar online para receber?',`<p><b>Não precisa.</b> A equipe avisa no seu ticket quando for entregar. Itens e kits ficam <b>guardados</b> e você recebe ao entrar no servidor.</p>`],
+ ['Quais formas de pagamento são aceitas?',`<p>Aceitamos <b>Pix</b>. Ao finalizar o carrinho, o site gera um <b>QR Code</b> e um <b>Pix copia e cola</b> já com o <b>valor exato</b> e o <b>código do seu pedido</b>.</p><div class="call warn">Antes de confirmar no app do banco, confira se o <b>nome do recebedor</b> é o que aparece no site.</div>`],
+ ['Digitei o nick errado. E agora?',`<p>Sem pânico! Abra um <b>ticket no Discord</b> com o <b>comprovante do Pix</b>, o nick que você digitou e o <b>nick correto</b>. A equipe transfere a compra para a conta certa.</p><div class="call warn">Se o nick digitado <b>existir e já tiver recebido</b> o produto, a transferência não é garantida. Confira sempre antes de pagar!</div>`],
+ ['Como acompanho meu pedido?',`<p>Cada compra gera um <b>código</b> (ex.: <code>AERO7K2P9Q</code>). Envie esse código no seu <b>ticket do Discord</b> — é por lá que a equipe confirma o pagamento e avisa quando <b>entregou</b>.</p>`],
+ ['O VIP é permanente?',`<p><b>Não.</b> Cada VIP dura <b>30 dias</b> a partir da ativação. Se comprar de novo, os dias são <b>somados</b> ao tempo que você já tem. Use <code>/vip tempo</code> para ver quanto falta.</p>`],
+ ['Posso comprar para um amigo?',`<p><b>Pode!</b> É só colocar o <b>nick do seu amigo</b> no carrinho em vez do seu. A entrega vai direto para a conta dele — ótimo para presentes.</p>`],
+ ['Como uso um cupom de desconto?',`<ol><li>Adicione os produtos e abra o <b>carrinho</b>.</li><li>Digite o código no campo <b>Cupom</b> e clique em <b>Aplicar</b>.</li><li>O desconto aparece no <b>total</b> antes de gerar o Pix.</li></ol><div class="call">Cada cupom tem <b>validade</b> e pode ter <b>pedido mínimo</b> ou valer só para <b>uma categoria</b> (ex.: só VIPs). Se o carrinho deixar de cumprir a regra, o cupom é removido automaticamente.</div>`],
+ ['O que são os combos?',`<p>Combos são <b>pacotes com vários produtos juntos</b> — por exemplo, VIP + kits — por um preço <b>menor</b> do que comprar tudo separado.</p><div class="call warn">Os preços de promoção valem só até o <b>fim do contador</b>. Depois, o combo volta ao preço normal.</div>`],
+ ['O que é semi-anarquia?',`<p>É o modo onde <b>quase tudo é permitido</b>: PvP liberado e base sem proteção total. Mas <b>hacks, bugs e ofensas</b> continuam proibidos.</p><div class="call warn">Na semi-anarquia, itens perdidos em PvP ou raid <b>não são devolvidos</b>.</div>`],
+ ['Se eu for banido, perco o que comprei?',`<p>Enquanto o ban durar, <b>não dá para usar</b> os benefícios. O tempo de VIP <b>continua correndo</b>.</p><div class="call warn">Bans por <b>hack</b> ou <b>chargeback</b> são permanentes e <b>não têm devolução</b> de compras.</div>`],
+ ['Existe reembolso?',`<p>Por serem <b>produtos digitais entregues na hora</b>, as compras <b>não são reembolsáveis</b> — exceto se a entrega <b>falhar</b> e a equipe não conseguir resolver.</p><div class="call warn">Abrir <b>contestação no banco</b> depois de receber o produto resulta em <b>banimento permanente</b>.</div>`],
+ ['Como funciona o Top compradores?',`<p>O ranking soma tudo o que cada jogador comprou <b>no mês</b>. Os <b>3 primeiros</b> aparecem no pódio do site e ganham <b>tag exclusiva</b> no servidor. O ranking <b>zera todo dia 1º</b>.</p>`],
+ ['O que acontece quando a meta do mês é batida?',`<p>A meta paga os <b>custos da máquina</b> do servidor. Quando ela chega a <b>100%</b>, liberamos um <b>evento especial</b> para todos os jogadores — como evento especial e sorteio de VIP.</p>`],
+ ['Paguei e não recebi. O que faço?',`<ol><li>Confira se você abriu o <b>ticket no Discord</b> com o <b>comprovante</b> e o <b>código do pedido</b>.</li><li>Aguarde a equipe conferir — o prazo é de até <b>24 horas</b>.</li><li>Passou disso? Responda no mesmo ticket marcando a equipe.</li></ol><div class="call ok">Nenhum pagamento confirmado fica sem entrega — a gente resolve!</div>`]];
+const fItem=([q,a])=>`<details class="fq" name="faq"><summary><span>${q}</span><span class="pl" aria-hidden="true">+</span></summary><div class="ans">${a}</div></details>`;
+$('#fcolA').innerHTML=FAQ.slice(0,8).map(fItem).join('');
+$('#fcolB').innerHTML=FAQ.slice(8).map(fItem).join('');
+renderCats();renderGrid();renderCart();fromHash();
+document.addEventListener('touchstart',()=>{},{passive:true});
+try{const d=JSON.parse(localStorage.getItem('aeromc-dados')||'null');if(d){$('#nome').value=d.nome||'';$('#nick').value=d.nick||'';$('#dc').value=d.dc||''}}catch(e){}
+$('#dados').addEventListener('input',e=>{const m={nome:'eNome',nick:'eNick',dc:'eDc'}[e.target.id];if(m&&$('#'+m).textContent){$('#'+m).textContent='';e.target.setAttribute('aria-invalid','false')}});
+};
+// ===== conexão com o banco (Supabase) =====
+(async()=>{const C=window.AERO_CONFIG||{};let DB=null,sb=null,falhou=false;
+  if(C.supabaseUrl&&C.supabaseKey&&window.supabase){
+    try{sb=supabase.createClient(C.supabaseUrl,C.supabaseKey,{auth:{persistSession:false}});
+      const r=await Promise.race([sb.rpc('loja_dados'),new Promise((_,j)=>setTimeout(()=>j(new Error('tempo esgotado')),8000))]);
+      if(r.error)throw r.error;DB=r.data}
+    catch(e){console.warn('Aero MC: não foi possível carregar a loja',e);sb=null;falhou=true}}
+  AERO_MAIN(DB,sb,falhou)})();
+</script>
+</body>
+</html>

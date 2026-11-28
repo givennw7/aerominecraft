@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#08041f">
+<meta name="robots" content="noindex,nofollow">
+<title>Aero MC — Painel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: ferramenta de trabalho, rápida e clara — mesma identidade da loja
+   IDEA: um balcão de pedidos: fila de pedidos com status grandes e ações de um clique
+   PICTURE: os números do mês no topo e a fila de pedidos logo abaixo
+   COLOUR+TYPE: espaço #08041f, azul #6f7cff, verde pago, dourado entregue, vermelho cancelado; Silkscreen + Rubik
+   LAYOUT: barra superior → abas → conteúdo (pedidos | produtos | cupons | configurações) */
+:root{color-scheme:dark;--r:10px;--bg:#08041f;--bg2:#121038;--card:#17154a;--panel:#1b1850;--line:#2b2873;--line2:#3a3590;--ink:#eceaff;--mute:#a5a2d8;--blue:#6f7cff;--violet:#9b6bff;--red:#d93636;--gold:#ffd166;--green:#4ade80}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:radial-gradient(ellipse at 50% -10%,#1a1158,#08041f 55%) fixed;color:var(--ink);font:15px/1.5 Rubik,system-ui,sans-serif;-webkit-tap-highlight-color:#9b6bff33}
+h1,h2,h3,.px{font-family:Silkscreen,Rubik,sans-serif;font-weight:700;margin:0;line-height:1.15}
+a{color:inherit}
+a.btn{text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.num{font-variant-numeric:tabular-nums}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:0 16px;border-radius:8px;font-family:Silkscreen,sans-serif;font-size:13px;background:var(--blue);color:#fff;box-shadow:0 3px 0 #3a43b8;transition:transform .08s;white-space:nowrap}
+.btn:hover{background:#8590ff}.btn:active{transform:translateY(2px);box-shadow:0 1px 0 #3a43b8}
+.btn.ghost{background:transparent;border:1px solid var(--line2);box-shadow:none}.btn.ghost:hover{background:#ffffff0d}.btn.ghost:active{transform:scale(.97)}
+.btn.red{background:var(--red);box-shadow:0 3px 0 #8d1f1f}.btn.red:hover{background:#e84545}
+.btn.green{background:#2f9e5d;box-shadow:0 3px 0 #1d6b3d}.btn.green:hover{background:#38b46b}
+.btn.gold{background:#d9a82e;color:#2a1a00;box-shadow:0 3px 0 #8a6a12}.btn.gold:hover{background:#ecbb3f}
+.btn.sm{min-height:34px;padding:0 10px;font-size:12px}
+.btn[disabled]{opacity:.55;pointer-events:none}
+input,select,textarea{width:100%;min-height:42px;padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:#0d0b2a}
+input::placeholder,textarea::placeholder{color:#6d69a3}
+input:hover,select:hover,textarea:hover{border-color:#4b46a8}
+textarea{min-height:90px;resize:vertical}
+label.f{display:flex;flex-direction:column;gap:5px;font-size:13.5px;font-weight:500}
+label.f small{color:var(--mute);font-weight:400}
+.chk{display:flex;align-items:center;gap:8px;min-height:42px;font-size:14px}.chk input{width:18px;min-height:18px;accent-color:var(--violet)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+
+/* login */
+.login{min-height:100vh;display:grid;place-items:center;padding:24px}
+.lbox{width:min(400px,100%);background:var(--panel);border:1px solid var(--line2);border-radius:14px;padding:28px;display:flex;flex-direction:column;gap:14px;box-shadow:0 30px 80px #000a}
+.brand{display:flex;align-items:center;gap:8px;font-family:Silkscreen,sans-serif;font-size:20px;font-weight:700}
+.brand b{background:var(--red);font-size:12px;padding:2px 6px;border:2px solid #fff3;border-radius:3px}
+.lbox p{margin:0;color:var(--mute);font-size:14px}
+.msg{font-size:13.5px;padding:10px 12px;border-radius:8px;background:#d936361f;border:1px solid #d9363666;color:#ffb3b3}
+.msg.info{background:#6f7cff1a;border-color:#6f7cff55;color:#d6daff}
+pre{white-space:pre-wrap;word-break:break-all;background:#0d0b2a;border:1px solid var(--line);border-radius:8px;padding:10px;font-size:12.5px;margin:0}
+
+/* topo */
+.top{position:sticky;top:0;z-index:20;background:#0b0828e6;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:14px;min-height:62px;flex-wrap:wrap}
+.top .brand span{color:var(--mute);font-size:13px;font-weight:400}
+.tabs{display:flex;gap:4px;flex:1;overflow-x:auto;scrollbar-width:none}
+.tabs button{flex:none;min-height:40px;padding:0 12px;border-radius:8px;color:var(--mute);font-weight:500;display:flex;align-items:center;gap:6px;transition:transform .08s}
+.tabs button:hover{color:#fff;background:#ffffff0a}.tabs button:active{transform:scale(.96)}
+.tabs button[aria-selected=true]{color:#fff;background:var(--card);box-shadow:inset 0 -2px 0 var(--blue)}
+.badge{font-family:Silkscreen,sans-serif;font-size:11px;background:var(--red);color:#fff;border-radius:99px;padding:1px 7px}
+.badge:empty{display:none}
+.tools{display:flex;gap:8px;align-items:center}
+.who{font-size:12.5px;color:var(--mute);max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+main{padding:24px 0 60px}
+.head{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.head h1{font-size:clamp(22px,3vw,30px)}
+.head p{margin:6px 0 0;color:var(--mute);font-size:14px}
+
+/* números */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:18px}
+.st{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px}
+.st small{display:block;color:var(--mute);font-size:12.5px}
+.st b{display:block;font-family:Silkscreen,sans-serif;font-size:clamp(18px,2.2vw,24px);margin-top:2px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.st .bar{height:8px;background:#0d0b2a;border-radius:4px;margin-top:8px;overflow:hidden}.st .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--violet))}
+.st.hot{border-color:#ffd16677;background:linear-gradient(180deg,#3a2f12,var(--panel))}.st.hot b{color:var(--gold)}
+
+/* filtros */
+.filters{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.seg{display:flex;gap:4px;background:#0d0b2a;border:1px solid var(--line);border-radius:10px;padding:4px;overflow-x:auto;scrollbar-width:none}
+.seg button{flex:none;min-height:34px;padding:0 12px;border-radius:7px;color:var(--mute);font-size:13.5px;transition:transform .08s}
+.seg button:hover{color:#fff}.seg button:active{transform:scale(.96)}
+.seg button[aria-pressed=true]{background:var(--card);color:#fff}
+.seg em{font-style:normal;font-family:Silkscreen,sans-serif;font-size:11px;margin-left:4px;opacity:.75}
+.filters input{flex:1 1 240px;max-width:360px}
+
+/* pedidos */
+.orders{display:flex;flex-direction:column;gap:10px}
+.ord{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--s);border-radius:var(--r);padding:14px 16px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.4fr) auto;gap:16px;align-items:start}
+.ocode{font-family:Silkscreen,sans-serif;font-size:15px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.chip{font-family:Silkscreen,sans-serif;font-size:11px;padding:3px 8px;border-radius:5px;color:var(--s);border:1px solid var(--s);background:color-mix(in srgb,var(--s) 14%,transparent)}
+.omuted{color:var(--mute);font-size:13px}
+.who2{margin-top:8px;display:flex;flex-direction:column;gap:2px;font-size:14px}
+.who2 b{font-weight:500}
+.copy{color:#c9c4ff;text-decoration:underline;text-underline-offset:2px;font-size:13.5px;padding:0;min-height:24px;text-align:left}
+.copy:active{color:#fff}
+.oitems{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:3px;font-size:14px}
+.oitems li{display:flex;justify-content:space-between;gap:10px}
+.oitems span:last-child{font-variant-numeric:tabular-nums;color:var(--mute);white-space:nowrap}
+.osum{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--mute)}
+.osum b{font-family:Silkscreen,sans-serif;font-size:17px;color:var(--gold);font-variant-numeric:tabular-nums}
+.oobs{margin-top:8px}.oobs input{min-height:36px;font-size:13.5px}
+.oact{display:flex;flex-direction:column;gap:6px;align-items:stretch;min-width:150px}
+.empty{text-align:center;padding:50px 16px;border:1px dashed var(--line2);border-radius:var(--r);color:var(--mute)}
+.empty b{display:block;font-family:Silkscreen,sans-serif;color:#fff;margin-bottom:6px}
+
+/* tabelas de produtos e cupons */
+.list{display:flex;flex-direction:column;gap:8px}
+.rowi{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr) auto;gap:12px;align-items:center}
+.rowi.off{opacity:.55}
+.rowi b{display:block}.rowi small{color:var(--mute);font-size:12.5px}
+.price{font-family:Silkscreen,sans-serif;font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.price s{color:var(--mute);font-family:Rubik,sans-serif;font-size:12.5px;margin-left:6px}
+.racts{display:flex;gap:8px;align-items:center}
+.pill{display:inline-flex;align-items:center;min-height:24px;font-size:12px;padding:0 9px;border-radius:99px;border:1px solid var(--line2);color:var(--mute);white-space:nowrap}
+.pill.ok{color:var(--green);border-color:#4ade8066}.pill.bad{color:#ff8a8a;border-color:#ff8a8a66}.pill.warn{color:var(--gold);border-color:#ffd16666}
+
+/* formulários */
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.card h2{font-size:16px;margin-bottom:14px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.cfg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.marco{display:grid;grid-template-columns:80px minmax(0,1fr) minmax(0,1.6fr) auto;gap:8px;align-items:end;margin-bottom:8px}
+.savebar{position:sticky;bottom:0;margin-top:16px;padding:12px 0;display:flex;justify-content:flex-end;gap:8px;background:linear-gradient(#08041f00,#08041f 40%)}
+
+/* modal */
+.modal{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:16px}
+.shade{position:absolute;inset:0;background:#000a}
+.mbox{position:relative;width:min(640px,100%);max-height:calc(100vh - 32px);overflow:auto;overscroll-behavior:contain;background:var(--bg2);border:1px solid var(--line2);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:12px;box-shadow:0 30px 80px #000c}
+.mbox h2{font-size:18px;padding-right:40px}
+.mclose{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:8px;border:1px solid var(--line2)}
+.mclose:active{transform:scale(.92)}
+.mfoot{display:flex;justify-content:space-between;gap:8px;margin-top:4px;flex-wrap:wrap}
+.cats{display:flex;gap:12px;flex-wrap:wrap}
+
+.toast{position:fixed;top:16px;left:50%;transform:translateX(-50%) translateY(-120px);opacity:0;visibility:hidden;max-width:calc(100% - 32px);background:var(--card);border:1px solid var(--violet);padding:12px 18px;border-radius:8px;z-index:60;box-shadow:0 12px 30px #000a;transition:transform .2s,opacity .2s}
+.toast.show{transform:translateX(-50%);opacity:1;visibility:visible}
+.toast.err{border-color:#ff5a5a}
+
+@media(max-width:900px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.ord{grid-template-columns:minmax(0,1fr)}.oact{flex-direction:row;flex-wrap:wrap;min-width:0}.oact .btn{flex:1}.rowi{grid-template-columns:minmax(0,1fr) auto}.rowi .hide-s{display:none}.cfg{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.grid2,.grid3{grid-template-columns:minmax(0,1fr)}.marco{grid-template-columns:70px minmax(0,1fr) auto}.marco .md{grid-column:1/-1;order:9}.who{display:none}.top .wrap{gap:8px}.tabs{order:3;flex-basis:100%}}
+@media(prefers-reduced-motion:reduce){.btn:active,.tabs button:active,.seg button:active{transform:none}.toast{transition:none}}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<section class="login" id="vLogin" hidden>
+  <form class="lbox" id="fLogin" novalidate>
+    <div class="brand" translate="no">AERO <b>MC</b></div>
+    <h1 style="font-size:20px">Painel da loja</h1>
+    <p>Entre com o e-mail e a senha de administrador cadastrados no Supabase.</p>
+    <label class="f">E-mail<input id="lEmail" name="email" type="email" autocomplete="username" spellcheck="false" placeholder="voce@exemplo.com…" required></label>
+    <label class="f">Senha<input id="lPass" name="password" type="password" autocomplete="current-password" required></label>
+    <div class="msg" id="lErr" role="alert" hidden></div>
+    <button class="btn" id="lBtn" type="submit">Entrar</button>
+  </form>
+</section>
+
+<!-- SEM CONFIGURAÇÃO / SEM PERMISSÃO -->
+<section class="login" id="vSetup" hidden>
+  <div class="lbox">
+    <div class="brand" translate="no">AERO <b>MC</b></div>
+    <h1 style="font-size:20px" id="sTitle">Falta configurar</h1>
+    <div id="sBody"></div>
+    <button class="btn ghost" id="sOut" hidden>Sair</button>
+  </div>
+</section>
+
+<!-- APP -->
+<div id="vApp" hidden>
+  <header class="top"><div class="wrap">
+    <div class="brand" translate="no">AERO <b>MC</b> <span>Painel</span></div>
+    <nav class="tabs" role="tablist" aria-label="Seções do painel">
+      <button role="tab" data-tab="pedidos" aria-selected="true">Pedidos <span class="badge num" id="bPend"></span></button>
+      <button role="tab" data-tab="produtos" aria-selected="false">Produtos</button>
+      <button role="tab" data-tab="cupons" aria-selected="false">Cupons</button>
+      <button role="tab" data-tab="config" aria-selected="false">Configurações</button>
+    </nav>
+    <div class="tools">
+      <span class="who" id="who"></span>
+      <a class="btn ghost sm" href="index.html" target="_blank" rel="noopener">Ver loja</a>
+      <button class="btn ghost sm" id="bOut">Sair</button>
+    </div>
+  </div></header>
+
+  <main class="wrap">
+    <!-- PEDIDOS -->
+    <section id="tPedidos" role="tabpanel">
+      <div class="head"><div><h1>Pedidos</h1><p>Confira o Pix no seu banco pelo <b>código do pedido</b> e pelo <b>valor</b> antes de marcar como pago.</p></div>
+        <button class="btn ghost" id="bRefresh">Atualizar</button></div>
+      <div class="stats" id="stats"></div>
+      <div class="filters">
+        <div class="seg" id="fStatus" role="group" aria-label="Filtrar por status"></div>
+        <input id="fBusca" type="search" name="busca" placeholder="Buscar código, nick, nome ou Discord…" aria-label="Buscar pedidos" autocomplete="off" spellcheck="false">
+      </div>
+      <div class="orders" id="orders"></div>
+    </section>
+
+    <!-- PRODUTOS -->
+    <section id="tProdutos" role="tabpanel" hidden>
+      <div class="head"><div><h1>Produtos</h1><p>Preço antigo aparece riscado. Com <b>promoção</b> marcada, o desconto só vale até o fim do contador.</p></div>
+        <button class="btn" id="bNovoProd">Novo produto</button></div>
+      <div class="list" id="prodList"></div>
+    </section>
+
+    <!-- CUPONS -->
+    <section id="tCupons" role="tabpanel" hidden>
+      <div class="head"><div><h1>Cupons</h1><p>Os usos contam pedidos que não foram cancelados. Ao atingir o limite, o cupom para de funcionar sozinho.</p></div>
+        <button class="btn" id="bNovoCup">Novo cupom</button></div>
+      <div class="list" id="cupList"></div>
+    </section>
+
+    <!-- CONFIG -->
+    <section id="tConfig" role="tabpanel" hidden>
+      <div class="head"><div><h1>Configurações</h1><p>Tudo aqui aparece na loja assim que você salvar.</p></div></div>
+      <form id="fCfg" novalidate>
+        <div class="cfg">
+          <div class="card"><h2>Servidor</h2><div class="grid2">
+            <label class="f">IP do servidor<input name="ip" spellcheck="false" autocomplete="off"></label>
+            <label class="f">Jogadores online<input name="online" type="number" inputmode="numeric" min="0"></label>
+            <label class="f" style="grid-column:1/-1">Link de convite do Discord<input name="discord_url" type="url" spellcheck="false" autocomplete="off" placeholder="https://discord.gg/…"></label>
+          </div></div>
+          <div class="card"><h2>Pix</h2><div class="grid2">
+            <label class="f" style="grid-column:1/-1">Chave Pix<input name="pix_chave" spellcheck="false" autocomplete="off"></label>
+            <label class="f">Nome do recebedor<small>Igual ao do banco</small><input name="pix_nome" autocomplete="off"></label>
+            <label class="f">Cidade<small>&nbsp;</small><input name="pix_cidade" autocomplete="off"></label>
+          </div></div>
+          <div class="card"><h2>Meta do mês</h2>
+            <div class="grid2">
+              <label class="f">Valor da meta (R$)<input name="meta_valor" type="number" inputmode="decimal" step="0.01" min="1"></label>
+              <label class="f">Ajuste manual (R$)<small>Somado ao que entrou pelos pedidos pagos</small><input name="meta_extra" type="number" inputmode="decimal" step="0.01"></label>
+            </div>
+            <h2 style="margin:16px 0 10px">Recompensas</h2>
+            <div id="marcos"></div>
+            <button class="btn ghost sm" type="button" id="bAddMarco">Adicionar recompensa</button>
+          </div>
+          <div class="card"><h2>Promoção</h2><div class="grid2">
+            <label class="f">Nome<input name="promo_nome" autocomplete="off"></label>
+            <label class="f">Termina em<input name="promo_fim" type="datetime-local"></label>
+            <label class="f" style="grid-column:1/-1">Texto da faixa<input name="promo_texto" autocomplete="off"></label>
+          </div></div>
+        </div>
+        <div class="savebar"><button class="btn" type="submit" id="bSaveCfg">Salvar configurações</button></div>
+      </form>
+    </section>
+  </main>
+</div>
+
+<!-- MODAL -->
+<div class="modal" id="modal" hidden>
+  <div class="shade" id="mShade"></div>
+  <form class="mbox" id="mForm" role="dialog" aria-modal="true" aria-labelledby="mTitle" novalidate>
+    <h2 id="mTitle"></h2>
+    <button class="mclose" type="button" id="mClose" aria-label="Fechar">✕</button>
+    <div id="mBody" style="display:flex;flex-direction:column;gap:12px"></div>
+    <div class="msg" id="mErr" role="alert" hidden></div>
+    <div class="mfoot"><button class="btn red" type="button" id="mDel" hidden>Excluir</button><span></span><button class="btn" type="submit" id="mSave">Salvar</button></div>
+  </form>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="config.js"></script>
+<script src="vendor/supabase.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const brl=v=>Number(v||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const dt=v=>v?new Intl.DateTimeFormat('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit',timeZone:'America/Sao_Paulo'}).format(new Date(v)):'';
+let tt;const toast=(m,bad)=>{const t=$('#toast');t.textContent=m;t.classList.toggle('err',!!bad);t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2600)};
+const show=v=>{['vLogin','vSetup','vApp'].forEach(id=>$('#'+id).hidden=id!==v)};
+
+const CFG=window.AERO_CONFIG||{};
+const CATS={combos:'Combos',vips:'VIPs',kits:'Kits PvP',unban:'Unban'};
+const ST={pendente:['Pendente','#ffd166'],pago:['Pago','#4ade80'],entregue:['Entregue','#6f7cff'],cancelado:['Cancelado','#ff5a5a']};
+
+if(!CFG.supabaseUrl||!CFG.supabaseKey||!window.supabase){
+  show('vSetup');$('#sTitle').textContent='Falta configurar';
+  $('#sBody').innerHTML='<p class="msg info">Abra o arquivo <b>config.js</b> e preencha <b>supabaseUrl</b> e <b>supabaseKey</b> com os dados de Supabase › Project Settings › API. Depois recarregue esta página.</p>';
+}else{
+const sb=supabase.createClient(CFG.supabaseUrl,CFG.supabaseKey);
+const rpc=async(fn,args)=>{const {data,error}=await sb.rpc(fn,args);if(error)throw new Error(error.message);return data};
+let D=null,tab='pedidos',fst='pendente',busy=false;
+
+// ---------- sessão ----------
+const start=async()=>{
+  const {data:{session}}=await sb.auth.getSession();
+  if(!session)return show('vLogin');
+  let admin=false;try{admin=await rpc('is_admin')}catch(e){}
+  if(!admin){show('vSetup');$('#sTitle').textContent='Sem permissão';$('#sOut').hidden=false;
+    $('#sBody').innerHTML=`<p class="msg">A conta <b>${esc(session.user.email)}</b> ainda não é administradora. Rode isto no Supabase › SQL Editor:</p><pre>insert into public.admins (user_id)\nselect id from auth.users where email = '${esc(session.user.email)}';</pre>`;return}
+  $('#who').textContent=session.user.email;show('vApp');await load();
+};
+$('#fLogin').addEventListener('submit',async e=>{e.preventDefault();const b=$('#lBtn');$('#lErr').hidden=true;
+  const email=$('#lEmail').value.trim(),password=$('#lPass').value;
+  if(!email||!password){$('#lErr').textContent='Preencha e-mail e senha.';$('#lErr').hidden=false;return (email?$('#lPass'):$('#lEmail')).focus()}
+  b.disabled=true;b.textContent='Entrando…';
+  const {error}=await sb.auth.signInWithPassword({email,password});
+  b.disabled=false;b.textContent='Entrar';
+  if(error){$('#lErr').textContent=/invalid/i.test(error.message)?'E-mail ou senha incorretos.':error.message;$('#lErr').hidden=false;return $('#lPass').focus()}
+  start()});
+const out=async()=>{await sb.auth.signOut();location.reload()};
+$('#bOut').onclick=out;$('#sOut').onclick=out;
+
+// ---------- dados ----------
+const load=async(quiet)=>{if(busy)return;busy=true;$('#bRefresh').disabled=true;
+  try{D=await rpc('admin_dados');render();if(!quiet)fillCfg()}catch(e){toast('Erro ao carregar: '+e.message,true)}
+  busy=false;$('#bRefresh').disabled=false};
+$('#bRefresh').onclick=()=>load(true);
+setInterval(()=>{if(!document.hidden&&$('#modal').hidden)load(true)},30000);
+
+const render=()=>{renderStats();renderOrders();renderProds();renderCups();
+  const n=D.pedidos.filter(p=>p.status==='pendente').length;$('#bPend').textContent=n||'';document.title=(n?`(${n}) `:'')+'Aero MC — Painel'};
+
+const renderStats=()=>{const m=D.loja.meta,pend=D.pedidos.filter(p=>p.status==='pendente'),ini=new Date();ini.setDate(1);ini.setHours(0,0,0,0);
+  const mes=D.pedidos.filter(p=>['pago','entregue'].includes(p.status)&&new Date(p.pago_em)>=ini),pct=Math.min(100,m.arrecadado/m.valor*100||0);
+  const aEntregar=D.pedidos.filter(p=>p.status==='pago').length;
+  $('#stats').innerHTML=`<div class="st${pend.length?' hot':''}"><small>Aguardando pagamento</small><b>${pend.length}</b></div>
+  <div class="st"><small>Pagos para entregar</small><b>${aEntregar}</b></div>
+  <div class="st"><small>Vendido no mês</small><b>${brl(mes.reduce((a,p)=>a+Number(p.total),0))}</b></div>
+  <div class="st"><small>Meta do mês · ${Math.floor(pct)}%</small><b>${brl(m.arrecadado)} <span style="font-size:13px;color:var(--mute)">/ ${brl(m.valor)}</span></b><div class="bar"><i style="width:${pct}%"></i></div></div>`};
+
+const FS=[['pendente','Pendentes'],['pago','Pagos'],['entregue','Entregues'],['cancelado','Cancelados'],['todos','Todos']];
+const renderOrders=()=>{
+  $('#fStatus').innerHTML=FS.map(([k,l])=>`<button data-f="${k}" aria-pressed="${k===fst}">${l}<em class="num">${k==='todos'?D.pedidos.length:D.pedidos.filter(p=>p.status===k).length}</em></button>`).join('');
+  const q=$('#fBusca').value.trim().toLowerCase();
+  const list=D.pedidos.filter(p=>(fst==='todos'||p.status===fst)&&(!q||[p.codigo,p.nick,p.nome,p.discord].some(v=>String(v).toLowerCase().includes(q))));
+  if(!list.length){$('#orders').innerHTML=`<div class="empty"><b>${q?'Nada encontrado':'Nenhum pedido aqui'}</b>${q?'Tente outro código, nick ou nome.':fst==='pendente'?'Quando um jogador gerar um Pix na loja, o pedido aparece aqui.':'Os pedidos com esse status aparecem aqui.'}</div>`;return}
+  $('#orders').innerHTML=list.map(p=>{const s=ST[p.status];return `<article class="ord" style="--s:${s[1]}" data-id="${p.id}">
+    <div><div class="ocode"><span translate="no">${esc(p.codigo)}</span><span class="chip">${s[0]}</span></div>
+      <div class="omuted">${dt(p.criado_em)}${p.pago_em?' · pago '+dt(p.pago_em):''}${p.entregue_em?' · entregue '+dt(p.entregue_em):''}</div>
+      <div class="who2"><b>${esc(p.nome)}</b><span>Nick: <b translate="no">${esc(p.nick)}</b></span>
+        <button class="copy" data-copy="${esc(p.discord)}" title="Copiar usuário do Discord">@${esc(p.discord)}</button></div></div>
+    <div><ul class="oitems">${(p.itens||[]).map(i=>`<li><span>${i.qtd}x ${esc(i.nome)}</span><span>${brl(i.preco*i.qtd)}</span></li>`).join('')}</ul>
+      <div class="osum"><span>${Number(p.desconto)>0?`Desconto ${esc(p.cupom||'')}: −${brl(p.desconto)}`:'Sem cupom'}</span><b>${brl(p.total)}</b></div>
+      <div class="oobs"><input data-obs="${p.id}" value="${esc(p.obs)}" placeholder="Anotação interna…" aria-label="Anotação do pedido ${esc(p.codigo)}" autocomplete="off"></div></div>
+    <div class="oact">${acts(p)}</div></article>`}).join('')};
+const acts=p=>({
+  pendente:`<button class="btn green" data-st="pago">Marcar pago</button><button class="btn ghost sm" data-st="cancelado">Cancelar</button>`,
+  pago:`<button class="btn gold" data-st="entregue">Marcar entregue</button><button class="btn ghost sm" data-st="pendente">Voltar a pendente</button>`,
+  entregue:`<button class="btn ghost sm" data-st="pago">Desfazer entrega</button>`,
+  cancelado:`<button class="btn ghost sm" data-st="pendente">Reabrir pedido</button>`}[p.status]);
+
+$('#fStatus').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;fst=b.dataset.f;renderOrders()});
+$('#fBusca').addEventListener('input',renderOrders);
+$('#orders').addEventListener('click',async e=>{
+  const c=e.target.closest('[data-copy]');if(c){try{await navigator.clipboard.writeText(c.dataset.copy);toast('Discord copiado')}catch(_){toast('Não foi possível copiar',true)}return}
+  const b=e.target.closest('[data-st]');if(!b)return;const id=+b.closest('[data-id]').dataset.id,ns=b.dataset.st,p=D.pedidos.find(x=>x.id===id);
+  if(ns==='cancelado'&&!(await ask(`Cancelar o pedido ${p.codigo}?`,'Ele sai da meta e do ranking e libera o uso do cupom. Dá para reabrir depois.','Cancelar pedido')))return;
+  b.disabled=true;try{await rpc('admin_status_pedido',{p_id:id,p_status:ns});toast(`${p.codigo}: ${ST[ns][0].toLowerCase()}`);await load(true)}catch(err){toast(err.message,true);b.disabled=false}});
+$('#orders').addEventListener('change',async e=>{const i=e.target.closest('[data-obs]');if(!i)return;
+  try{await rpc('admin_obs_pedido',{p_id:+i.dataset.obs,p_obs:i.value});const p=D.pedidos.find(x=>x.id===+i.dataset.obs);if(p)p.obs=i.value;toast('Anotação salva')}catch(err){toast(err.message,true)}});
+
+// ---------- produtos ----------
+const renderProds=()=>{$('#prodList').innerHTML=D.produtos.length?D.produtos.map(p=>`<div class="rowi${p.ativo?'':' off'}">
+  <div><b>${esc(p.nome)}</b><small>${CATS[p.cat]||p.cat} · ${esc(p.duracao)}${p.tag?' · '+esc(p.tag):''}</small></div>
+  <div class="price">${brl(p.preco)}${p.preco_antigo?`<s>${brl(p.preco_antigo)}</s>`:''}</div>
+  <div class="hide-s">${p.ativo?'<span class="pill ok">À venda</span>':'<span class="pill">Oculto</span>'} ${p.promo?'<span class="pill warn">Promoção</span>':''}</div>
+  <div class="racts"><button class="btn ghost sm" data-editp="${p.id}">Editar</button></div></div>`).join(''):'<div class="empty"><b>Nenhum produto</b>Clique em “Novo produto” para começar.</div>'};
+$('#bNovoProd').onclick=()=>prodForm({cat:'vips',ativo:true,inclui:[],ordem:0});
+$('#prodList').addEventListener('click',e=>{const b=e.target.closest('[data-editp]');if(b)prodForm(D.produtos.find(p=>p.id===+b.dataset.editp))});
+const prodForm=p=>openModal(p.id?'Editar produto':'Novo produto',`
+  <div class="grid2"><label class="f">Nome<input name="nome" required value="${esc(p.nome)}" autocomplete="off"></label>
+  <label class="f">Categoria<select name="cat">${Object.entries(CATS).map(([k,l])=>`<option value="${k}"${k===p.cat?' selected':''}>${l}</option>`).join('')}</select></label></div>
+  <label class="f">Descrição curta<input name="descricao" value="${esc(p.descricao)}" autocomplete="off"></label>
+  <div class="grid3"><label class="f">Preço (R$)<input name="preco" type="number" inputmode="decimal" step="0.01" min="0.01" required value="${esc(p.preco)}"></label>
+  <label class="f">Preço antigo (R$)<input name="preco_antigo" type="number" inputmode="decimal" step="0.01" min="0" value="${esc(p.preco_antigo)}" placeholder="Opcional…"></label>
+  <label class="f">Ordem<input name="ordem" type="number" inputmode="numeric" value="${esc(p.ordem)}"></label></div>
+  <div class="grid2"><label class="f">Duração<input name="duracao" value="${esc(p.duracao)}" placeholder="Ex.: 30 dias…" autocomplete="off"></label>
+  <label class="f">Selo<input name="tag" value="${esc(p.tag)}" placeholder="Ex.: Mais vendido…" autocomplete="off"></label></div>
+  <label class="f">O que inclui<small>Um item por linha</small><textarea name="inclui">${esc((p.inclui||[]).join('\n'))}</textarea></label>
+  <div class="cats"><label class="chk"><input type="checkbox" name="ativo"${p.ativo?' checked':''}>À venda na loja</label>
+  <label class="chk"><input type="checkbox" name="promo"${p.promo?' checked':''}>Desconto só durante a promoção</label></div>`,
+  async f=>{const v=Object.fromEntries(new FormData(f));
+    if(!v.nome.trim())throw new Error('Digite o nome do produto.');
+    if(!(+v.preco>0))throw new Error('Digite um preço maior que zero.');
+    if(v.preco_antigo&&+v.preco_antigo<=+v.preco)throw new Error('O preço antigo precisa ser maior que o preço atual.');
+    if(f.promo.checked&&!v.preco_antigo)throw new Error('Para promoção, preencha o preço antigo.');
+    await rpc('admin_salvar_produto',{p:{id:p.id??null,cat:v.cat,nome:v.nome.trim(),descricao:v.descricao.trim(),preco:v.preco,preco_antigo:v.preco_antigo||'',
+      promo:f.promo.checked,tag:v.tag.trim(),duracao:v.duracao.trim(),inclui:v.inclui.split('\n').map(s=>s.trim()).filter(Boolean),ordem:v.ordem||0,ativo:f.ativo.checked}});
+    toast('Produto salvo')},
+  p.id?async()=>{if(!(await ask(`Excluir “${p.nome}”?`,'Ele some da loja. Pedidos antigos continuam com o nome do produto. Para só esconder, desmarque “À venda”.','Excluir')))return false;
+    await rpc('admin_excluir_produto',{p_id:p.id});toast('Produto excluído')}:null);
+
+// ---------- cupons ----------
+const hoje=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo'}).format(new Date());
+const renderCups=()=>{$('#cupList').innerHTML=D.cupons.length?D.cupons.map(c=>{const venc=c.validade<hoje(),esg=c.limite!=null&&c.usos>=c.limite;
+  const st=!c.ativo?'<span class="pill">Desativado</span>':venc?'<span class="pill bad">Vencido</span>':esg?'<span class="pill bad">Esgotado</span>':'<span class="pill ok">Ativo</span>';
+  return `<div class="rowi${c.ativo&&!venc&&!esg?'':' off'}"><div><b translate="no">${esc(c.codigo)}</b><small>${c.tipo==='%'?Number(c.valor)+'% de desconto':brl(c.valor)+' de desconto'}${Number(c.minimo)>0?' · mínimo '+brl(c.minimo):''}${c.cats?' · só '+c.cats.map(k=>CATS[k]||k).join(', '):''}</small></div>
+  <div><small>Usos</small><div class="num">${c.usos}${c.limite!=null?' / '+c.limite:''}</div></div>
+  <div class="hide-s"><small>Válido até</small><div>${c.validade.split('-').reverse().join('/')}</div></div>
+  <div class="racts">${st}<button class="btn ghost sm" data-editc="${esc(c.codigo)}">Editar</button></div></div>`}).join(''):'<div class="empty"><b>Nenhum cupom</b>Clique em “Novo cupom” para criar.</div>'};
+$('#bNovoCup').onclick=()=>cupForm({tipo:'%',ativo:true,validade:hoje()});
+$('#cupList').addEventListener('click',e=>{const b=e.target.closest('[data-editc]');if(b)cupForm(D.cupons.find(c=>c.codigo===b.dataset.editc),true)});
+const cupForm=(c,edit)=>openModal(edit?'Editar cupom':'Novo cupom',`
+  <div class="grid3"><label class="f">Código<input name="codigo" required value="${esc(c.codigo)}"${edit?' readonly':''} autocomplete="off" spellcheck="false" autocapitalize="characters" placeholder="Ex.: NATAL20…"></label>
+  <label class="f">Tipo<select name="tipo"><option value="%"${c.tipo==='%'?' selected':''}>% do valor</option><option value="R$"${c.tipo==='R$'?' selected':''}>R$ fixo</option></select></label>
+  <label class="f">Valor<input name="valor" type="number" inputmode="decimal" step="0.01" min="0.01" required value="${esc(c.valor)}"></label></div>
+  <div class="grid3"><label class="f">Válido até<input name="validade" type="date" required value="${esc(c.validade)}"></label>
+  <label class="f">Pedido mínimo (R$)<input name="minimo" type="number" inputmode="decimal" step="0.01" min="0" value="${esc(c.minimo??0)}"></label>
+  <label class="f">Limite de usos<input name="limite" type="number" inputmode="numeric" min="1" value="${esc(c.limite)}" placeholder="Sem limite…"></label></div>
+  <div><div style="font-size:13.5px;font-weight:500;margin-bottom:4px">Vale só para <small style="color:var(--mute);font-weight:400">(nenhuma marcada = vale para tudo)</small></div>
+  <div class="cats">${Object.entries(CATS).map(([k,l])=>`<label class="chk"><input type="checkbox" name="cats" value="${k}"${(c.cats||[]).includes(k)?' checked':''}>${l}</label>`).join('')}</div></div>
+  <label class="chk"><input type="checkbox" name="ativo"${c.ativo?' checked':''}>Cupom ativo</label>`,
+  async f=>{const v=Object.fromEntries(new FormData(f)),cod=v.codigo.trim().toUpperCase();
+    if(!/^[A-Z0-9]{3,20}$/.test(cod))throw new Error('Código: de 3 a 20 letras e números, sem espaços.');
+    if(!(+v.valor>0))throw new Error('Digite um valor maior que zero.');
+    if(v.tipo==='%'&&+v.valor>100)throw new Error('Desconto em % não pode passar de 100.');
+    if(!v.validade)throw new Error('Escolha a data de validade.');
+    await rpc('admin_salvar_cupom',{c:{codigo:cod,tipo:v.tipo,valor:v.valor,validade:v.validade,minimo:v.minimo||0,cats:$$('#mBody [name=cats]:checked').map(i=>i.value),limite:v.limite||'',ativo:f.ativo.checked}});
+    toast('Cupom salvo')},
+  edit?async()=>{if(!(await ask(`Excluir o cupom ${c.codigo}?`,'Pedidos que já usaram continuam registrados.','Excluir')))return false;
+    await rpc('admin_excluir_cupom',{p_codigo:c.codigo});toast('Cupom excluído')}:null);
+
+// ---------- configurações ----------
+const toLocal=iso=>{if(!iso)return'';const d=new Date(iso),p=new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}).format(d);return p.replace(' ','T')};
+const marcoRow=([pct,t,d]=['','',''])=>`<div class="marco"><label class="f">%<input data-m="pct" type="number" inputmode="numeric" min="1" max="100" value="${esc(pct)}"></label>
+  <label class="f">Recompensa<input data-m="t" value="${esc(t)}" autocomplete="off"></label><label class="f md">Descrição<input data-m="d" value="${esc(d)}" autocomplete="off"></label>
+  <button class="btn ghost sm" type="button" data-delm aria-label="Remover recompensa">✕</button></div>`;
+const fillCfg=()=>{const c=D.config,f=$('#fCfg');['ip','online','discord_url','pix_chave','pix_nome','pix_cidade','meta_valor','meta_extra','promo_nome','promo_texto'].forEach(k=>f[k].value=c[k]??'');
+  f.promo_fim.value=toLocal(c.promo_fim);$('#marcos').innerHTML=(c.marcos||[]).map(marcoRow).join('')};
+$('#bAddMarco').onclick=()=>$('#marcos').insertAdjacentHTML('beforeend',marcoRow());
+$('#marcos').addEventListener('click',e=>{const b=e.target.closest('[data-delm]');if(b)b.closest('.marco').remove()});
+$('#fCfg').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,b=$('#bSaveCfg');
+  const marcos=$$('#marcos .marco').map(r=>[+r.querySelector('[data-m=pct]').value,r.querySelector('[data-m=t]').value.trim(),r.querySelector('[data-m=d]').value.trim()]).filter(m=>m[0]||m[1]);
+  const badM=marcos.find(m=>!(m[0]>=1&&m[0]<=100)||!m[1]);
+  if(badM){toast('Cada recompensa precisa de % entre 1 e 100 e um nome.',true);return}
+  if(!(+f.meta_valor.value>0)){toast('O valor da meta precisa ser maior que zero.',true);return f.meta_valor.focus()}
+  if(!f.pix_chave.value.trim()){toast('Preencha a chave Pix.',true);return f.pix_chave.focus()}
+  marcos.sort((a,b)=>a[0]-b[0]);
+  const fim=f.promo_fim.value?f.promo_fim.value+':00-03:00':null;
+  b.disabled=true;b.textContent='Salvando…';
+  try{await rpc('admin_salvar_config',{c:{ip:f.ip.value.trim(),online:+f.online.value||0,discord_url:f.discord_url.value.trim(),pix_chave:f.pix_chave.value.trim(),pix_nome:f.pix_nome.value.trim(),pix_cidade:f.pix_cidade.value.trim(),
+    meta_valor:+f.meta_valor.value,meta_extra:+f.meta_extra.value||0,marcos,promo_nome:f.promo_nome.value.trim(),promo_texto:f.promo_texto.value.trim(),...(fim?{promo_fim:fim}:{})}});
+    toast('Configurações salvas');await load()}catch(err){toast(err.message,true)}
+  b.disabled=false;b.textContent='Salvar configurações'});
+
+// ---------- abas ----------
+const setTab=t=>{tab=t;$$('.tabs [data-tab]').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));
+  ['pedidos','produtos','cupons','config'].forEach(k=>$('#t'+k[0].toUpperCase()+k.slice(1)).hidden=k!==t);
+  try{history.replaceState(null,'','#'+t)}catch(e){}};
+$('.tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b)setTab(b.dataset.tab)});
+if(['pedidos','produtos','cupons','config'].includes(location.hash.slice(1)))setTab(location.hash.slice(1));
+
+// ---------- modal ----------
+let onSave=null,onDel=null,mLast=null;
+const openModal=(title,html,save,del)=>{mLast=document.activeElement;$('#mTitle').textContent=title;$('#mBody').innerHTML=html;$('#mErr').hidden=true;
+  onSave=save;onDel=del;$('#mDel').hidden=!del;$('#mSave').hidden=!save;$('#mSave').textContent='Salvar';$('#modal').hidden=false;document.body.style.overflow='hidden';
+  ($('#mBody input:not([readonly]),#mBody select')||$('#mClose')).focus()};
+const closeModal=()=>{$('#modal').hidden=true;document.body.style.overflow='';mLast&&mLast.focus&&mLast.focus()};
+$('#mClose').onclick=closeModal;$('#mShade').onclick=closeModal;
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#modal').hidden)closeModal()});
+$('#mForm').addEventListener('submit',async e=>{e.preventDefault();if(!onSave)return;const b=$('#mSave');b.disabled=true;b.textContent='Salvando…';$('#mErr').hidden=true;
+  try{await onSave(e.target);closeModal();await load(true)}catch(err){$('#mErr').textContent=err.message;$('#mErr').hidden=false}
+  b.disabled=false;b.textContent='Salvar'});
+$('#mDel').onclick=async()=>{try{const r=await onDel();if(r===false)return;closeModal();await load(true)}catch(err){$('#mErr').textContent=err.message;$('#mErr').hidden=false}};
+// confirmação dentro da página
+const ask=(title,text,okLabel)=>new Promise(res=>{const prev={t:$('#mTitle').textContent,b:$('#mBody').innerHTML,s:onSave,d:onDel,open:!$('#modal').hidden};
+  const done=v=>{$('#mOk').removeEventListener('click',ok);$('#mNo').removeEventListener('click',no);
+    if(prev.open){$('#mTitle').textContent=prev.t;$('#mBody').innerHTML=prev.b;onSave=prev.s;onDel=prev.d;$('#mSave').hidden=!prev.s;$('#mDel').hidden=!prev.d}else closeModal();res(v)};
+  const ok=()=>done(true),no=()=>done(false);
+  if(!prev.open)mLast=document.activeElement;
+  $('#mTitle').textContent=title;$('#mBody').innerHTML=`<p style="margin:0;color:var(--mute)">${esc(text)}</p><div style="display:flex;gap:8px;justify-content:flex-end"><button type="button" class="btn ghost" id="mNo">Voltar</button><button type="button" class="btn red" id="mOk">${esc(okLabel)}</button></div>`;
+  $('#mSave').hidden=true;$('#mDel').hidden=true;$('#mErr').hidden=true;$('#modal').hidden=false;
+  $('#mOk').addEventListener('click',ok);$('#mNo').addEventListener('click',no);$('#mNo').focus()});
+
+sb.auth.onAuthStateChange(ev=>{if(ev==='SIGNED_OUT')show('vLogin')});
+start();
+}
+}
+</script>
+</body>
+</html>
